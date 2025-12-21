@@ -1,563 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hosni Ammar Portfolio</title>
-	    <link rel="stylesheet" href="stylemodal.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hosni Ammar – Game Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="./icons/gamepad.png" type="image/x-icon">
+  <!-- Swiper (Carousel) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eaeaf0;
+      --muted: #9aa0b4;
+      --accent: #7c9cff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    h1, h2 { margin: 0 0 12px 0; }
+
+    section { padding: 40px 24px; max-width: 1200px; margin: auto; }
+
+    /* ===== Header ===== */
+    .header {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+    }
+
+    .bio p { color: var(--muted); line-height: 1.6; }
+
+    .subtitle {
+      color: var(--accent);
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    /* ===== Carousel ===== */
+    .swiper {
+      width: 100%;
+      height: 520px;
+      padding-bottom: 16px;
+    }
+
+    .swiper-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-portrait {
+      width: 300px;
+      max-width: 90vw;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+
+    .video-portrait iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: var(--accent);
+      width: 44px;
+      height: 44px;
+    }
+
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    /* ===== Games Grid ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .game-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .game-card h3 {
+      font-size: 14px;
+    }
+
+    /* ===== Modal ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border-radius: 20px;
+      max-width: 800px;
+      width: 100%;
+      padding: 24px;
+    }
+
+    .modal iframe {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      border: none;
+      margin-bottom: 16px;
+    }
+
+    .close {
+      float: right;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .close:hover { color: white; }
+
+  </style>
 </head>
 <body>
-    <main>
-        <aside class="sidebar " data-sidebar>
-            <div class="sidebar-info">
-                <figure class="avatar-box">
-                    <img src="https://media.licdn.com/dms/image/v2/D5603AQHzeJ3d_btD9Q/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1706717438125?e=1742428800&v=beta&t=AzwTrXqHyitWxZruCkAipVWztlaYus0ZUEfNIzsHodw" alt="avatar" width="80">
-                </figure>
 
-                <div class="info-content">
-                    <h1 class="name" title="Hosni Ammar">Hosni Ammar</h1>
-                    <p class="title">Game Developer</p>
-                </div>
-
-                <button class="info-more-btn" data-sidebar-btn>
-                    <span>Show Contacts</span>
-                    <ion-icon name="chevron-down"></ion-icon>
-                </button>
-            </div>
-
-            <div class="sidebar-info-more">
-                <div class="separator"></div>
-
-                <ul class="contacts-list">
-                    <li class="contact-item">
-                        <div class="icon-box">
-                            <ion-icon name="mail-outline"></ion-icon>
-                        </div>
-
-                        <div class="contact-info">
-                            <p class="contact-title">Email</p>
-
-                            <a href="mailto:HosniAmmar@BrokenMugStudio.com" class="contact-link">HosniAmmar@BrokenMugStudio.com</a>
-                        </div>
-                    </li>
-
-                    <li class="contact-item">
-                        <div class="icon-box">
-                            <ion-icon name="phone-portrait-outline"></ion-icon>
-                        </div>
-
-                        <div class="contact-info">
-                            <p class="contact-title">Phone</p>
-
-                            <a href="tel:+21695200788" class="contact-link">+216 95 200 788</a>
-                        </div>
-                    </li>
-
-                    <li class="contact-item">
-                        <div class="icon-box">
-                            <ion-icon name="calendar-outline"></ion-icon>
-                        </div>
-
-                        <div class="contact-info">
-                            <p class="contact-title">Birthday</p>
-
-                            <time datetime="1995-10-23">October 23, 1995</time>
-                        </div>
-                    </li>
-
-                    <li class="contact-item">
-                        <div class="icon-box">
-                            <ion-icon name="location-outline"></ion-icon>
-                        </div>
-
-                        <div class="contact-info">
-                            <p class="contact-title">Location</p>
-
-                            <address>Tunis, Tunisia</address>
-                        </div>
-                    </li>
-                </ul>
-
-                <div class="separator"></div>
-
-                <ul class="social-list">
-                    <li class="social-item"><a href="https://www.linkedin.com/in/hosni-ammar-300307139/" class="social-link"><ion-icon name="logo-linkedin"></ion-icon></a></li>
-                    <li class="social-item"><a href="https://www.artstation.com/hosniammar" class="social-link"><ion-icon name="logo-behance"></ion-icon></a></li>
-                </ul>
-            </div>
-        </aside>
-
-        <div class="main-content">
-			
-            <article class="about active" data-page="about">
-                <header>
-                    <h2 class="h2 article-title">About me</h2>
-                </header>
-
-                <section class="about-text">
-                    <p>I'm a Game Developer and Designer from Tunisia, specializing in crafting engaging and innovative gaming experiences for mobile platforms. 
-					With over five years of experience in game development, I bring creative concepts to life, blending technical expertise with a keen eye for design.</p>
-					
-                    <p>
-					My work spans across game design, programming, art, and publishing. I thrive on tackling challenges, from optimizing gameplay mechanics to creating whimsical,
-					user-friendly interfaces.
-					Whether it's revamping legacy games or designing new titles from scratch, I aim to deliver captivating experiences that resonate with players.</p>
-					
-					<p>
-					I’m passionate about turning unique ideas into polished, fun games, ensuring every project reflects creativity, quality, and a touch of humor.
-					Let's create something extraordinary together!
-					</p>
-                </section>
-
-                <section class="service">
-                    <h3 class="h3 service-title">What I'm doing</h3>
-
-                    <ul class="service-list">
-                        <li class="service-item">
-                            <div class="service-icon-box">
-                                <img src="./icons/gamepad.png" alt="icon" width="40">
-                            </div>
-
-                            <div class="service-content-box">
-                                <h4 class="h4 service-item-title">Game Development</h4>
-                                <p class="service-item-text">Crafting immersive and engaging games for mobile platforms with a focus on quality and player experience.</p>
-                            </div>
-                        </li>
-
-                        <li class="service-item">
-                            <div class="service-icon-box">
-                                <img src="./icons/plan.png" alt="icon" width="40">
-                            </div>
-
-                            <div class="service-content-box">
-                                <h4 class="h4 service-item-title">Game Design</h4>
-                                <p class="service-item-text">Expert in optimized, stylized 3D assets and contributing to engaging gameplay mechanics.</p>
-                            </div>
-                        </li>
-
-                        <li class="service-item">
-                            <div class="service-icon-box">
-                                <img src="./icons/rocket.png" alt="icon" width="40">
-                            </div>
-
-                            <div class="service-content-box">
-                                <h4 class="h4 service-item-title">Mobile Optimization</h4>
-                                <p class="service-item-text">Ensuring smooth performance and seamless experiences on iOS and Android devices.
-
-</p>
-                            </div>
-                        </li>
-
-                        <li class="service-item">
-                            <div class="service-icon-box">
-                                <img src="./icons/lego.png" alt="icon" width="40">
-                            </div>
-
-                            <div class="service-content-box">
-                                <h4 class="h4 service-item-title">Prototyping & Problem-Solving</h4>
-                                <p class="service-item-text">Turning innovative ideas into functional prototypes and solving complex technical challenges with efficiency.</p>
-                            </div>
-                        </li>
-                    </ul>
-                </section>
-
-
-               
-
-                <div class="portfolio " data-page="portfolio">
-                <header>
-                    <h2 class="h2 article-title">Portfolio</h2>
-                </header>
-
-                <section class="projects">
- <!--
-
-                    <ul class="filter-list">
-                        <li class="filter-item"><button class="active" data-filter-btn>All</button></li>
-                        <li class="filter-item"><button data-filter-btn>Web Design</button></li>
-                        <li class="filter-item"><button data-filter-btn>Applications</button></li>
-                        <li class="filter-item"><button data-filter-btn>Web Development</button></li>
-                    </ul>
-
-					<div class="filter-select-box">
-                        <button class="filter-select " data-select>
-                            <div class="select-value" data-select-value>Select Category</div>
-
-                            <div class="select-icon">
-                                <ion-icon name="chevron-down"></ion-icon>
-                            </div>
-                        </button>
-
-                        <ul class="select-list">
-                            <li class="select-item"><button data-select-item>All</button></li>
-                            <li class="select-item"><button data-select-item>Web Design</button></li>
-                            <li class="select-item"><button data-select-item>Applications</button></li>
-                            <li class="select-item"><button data-select-item>Web Development</button></li>
-                        </ul>
-                    </div>
-					
-					
-				<div class="gallery">
-
-					<div class="gallery-item" tabindex="0">
-
-						<img src="Salon Idle 2/Thumb.jpg" class="gallery-image" alt="">
-
-						<div class="gallery-item-type">
-
-							<span class="visually-hidden">Gallery</span><i class="fas fa-clone" aria-hidden="true"></i>
-
-						</div>
-
-						<div class="gallery-item-info">
-
-							<ul>
-								<li class="gallery-item-likes"><span class="visually-hidden">Likes:</span><i class="fas fa-heart" aria-hidden="true"></i> 42</li>
-								<li class="gallery-item-comments"><span class="visually-hidden">Comments:</span><i class="fas fa-comment" aria-hidden="true"></i> 1</li>
-							</ul>
-
-						</div>
-
-			</div>			
--->
-
-                    <ul class="project-list">
-					
-                        <li class="project-item active" data-filter-item data-category="Game development" tabindex="0">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/001_Doughit/Icon.png" alt="DoughIt" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Dough it!</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-
-                        <li class="project-item active" data-filter-item data-category="Game development" tabindex="1">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/002_EscapeMotel/Icon.png" alt="Escape Motel" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Escape Motel</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="2">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/003_HouseCleaner/Icon.png" alt="House Cleaner" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">House Cleaner</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="3">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/004_IdleDayCare/Icon.png" alt="Idle DayCare" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Idle DayCare</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="4">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/005_KnittingFactory/Icon.png" alt="Knitting Factory" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Knitting Factory</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="5">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/006_Pinlog Puzzle/Icon.png" alt="Pinlog Puzzle" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Pinlog Puzzle</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="6">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/007_HexaHeroes/Icon.png" alt="HexaHeroes" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Hexa Heroes</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="7">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/008_CardMakerDIY/Icon.png" alt="CardMakerDIY" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">CardMaker DIY</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="8">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/009_RocketBattleground/Icon.png" alt="RocketBattleground" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Rocket Battleground</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="9">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/010_RailIt/Icon.png" alt="RailIt" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Rail It!</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="10">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/011_SeniorTime/Icon.png" alt="Senior Time" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Senior Time</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="11">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/012_SlicingLand/Icon.png" alt="Slicing Land" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Slicing Land</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="12">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/013_SpiderSaw/Icon.png" alt="Spider Saw" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Spider Saw</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="13">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/014_SuperPunchArena/Icon.png" alt="Super Punch Arena" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Super Punch Arena</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="14">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/015_WifeCarryRace/Icon.png" alt="Wife Carry Race" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Wife Carry Race</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="15">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/016_WireUp/Icon.png" alt="Wire Up!" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Wire Up!</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="16">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/017_WordHarvest/Icon.png" alt="Word Harvest" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Word Harvest</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="17">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/018_WreckingBall_IO/Icon.png" alt="Wrecking Ball IO" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Wrecking Ball IO</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="18">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/019_AthleticRush/Icon.png" alt="AthleticRush" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Athletics Rush</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="19">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="../Games/020_PlanetWars/Icon.png" alt="Planet Wars" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Planet Wars</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-						
-						<li class="project-item active" data-filter-item data-category="Game development" tabindex="20">
-                            <div>
-                                <figure class="project-img">
-                                    <div class="project-item-icon-box">
-                                        <ion-icon name="eye-outline"></ion-icon>
-                                    </div>
-
-                                    <img src="https://play-lh.googleusercontent.com/Z4dxM-QgcS9isAlIkppdUS9BjI743V2mwDCLAw1XUrZWGrJVhY6X-mMZ7Gi1JNXdsw=w240-h480-rw" alt="Planet Wars" loading="lazy">
-                                </figure>
-
-                                <h3 class="project-title">Smashers.io</h3>
-                                <p class="project-category">Game</p>
-                            </div>
-                        </li>
-                    </ul>
-                </section>
-            </div>
-
-            </article>
-			
-            
-            
-
-            
-        </div>
-		<div id="myModal" class="modal">
-
-					<!-- Modal content -->
-					<div class="modal-content" id="modal-content">
-
-					</div>
-		</div>
-		
-    </main>
-
-    <script src="main.js"></script>
-    <script src="modalsc.js"></script>
-
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <!-- ===== Header ===== -->
+  <section class="header">
+    <img src="./me.jpg" alt="Hosni Ammar" class="avatar" />
+    <div class="bio">
+      <h1>Hosni Ammar</h1>
+      <div class="subtitle">Unity Game Developer • Hyper-Casual & Casual • Open to Relocation</div>
+      <p>
+        Unity Game Developer with 5+ years of experience crafting polished mobile and indie games.
+        Solo developer of <strong>Dough it!</strong> (5M+ downloads) and contributor to multiple
+        successful hyper-casual and Web3 titles. Experienced in rapid prototyping, performance
+        optimization, and full-cycle game development.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Carousel ===== -->
+  <section>
+    <h2>Featured Games</h2>
+    <div class="swiper">
+      <div class="swiper-wrapper" id="carousel"></div>
+
+      <!-- Navigation arrows -->
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== Grid ===== -->
+  <section>
+    <h2>All Games</h2>
+    <div class="grid" id="gamesGrid"></div>
+  </section>
+
+  <!-- ===== Modal ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">✕</span>
+      <h2 id="modalTitle"></h2>
+      <iframe id="modalVideo"></iframe>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    function getYouTubeId(url) {
+      if (!url) return null;
+      if (url.includes('youtu.be/')) return url.split('youtu.be/')[1];
+      return url.split('v=')[1];
+    }
+
+    fetch('./games.json')
+      .then(res => res.json())
+      .then(games => {
+        const carousel = document.getElementById('carousel');
+        const grid = document.getElementById('gamesGrid');
+
+        games.forEach(game => {
+          // Carousel
+          if (game.youtubeLink) {
+            const videoId = getYouTubeId(game.youtubeLink);
+            if (videoId) {
+              const slide = document.createElement('div');
+              slide.className = 'swiper-slide';
+              slide.innerHTML = `
+                <iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe>
+              `;
+              carousel.appendChild(slide);
+              slide.querySelector('iframe').parentElement.classList.add('video-portrait');
+            }
+          }
+
+          // Grid
+          const card = document.createElement('div');
+          card.className = 'game-card';
+          card.innerHTML = `
+            <img src="../Games/${game.folderName}/Icon.png" alt="${game.name}" />
+            <h3>${game.name}</h3>
+          `;
+          card.onclick = () => openModal(game);
+          grid.appendChild(card);
+        });
+
+        new Swiper('.swiper', {
+          slidesPerView: 'auto',
+          spaceBetween: 24,
+          centeredSlides: true,
+          grabCursor: true,
+          freeMode: true,
+          momentumRatio: 0.8,
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev'
+          },
+          mousewheel: {
+            forceToAxis: true
+          }
+        });
+      });
+
+    function openModal(game) {
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('modalTitle').innerText = game.name;
+      document.getElementById('modalDescription').innerText = game.description;
+
+      const videoId = getYouTubeId(game.youtubeLink);
+      const iframe = document.getElementById('modalVideo');
+
+      if (videoId) {
+        iframe.src = `https://www.youtube.com/embed/${videoId}`;
+        iframe.style.display = 'block';
+      } else {
+        iframe.style.display = 'none';
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+      document.getElementById('modalVideo').src = '';
+    }
+  </script>
 </body>
 </html>
