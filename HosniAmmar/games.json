@@ -3,49 +3,49 @@
     "folderName": "001_Doughit",
     "youtubeLink": "https://youtu.be/lb8d-NzS9ls",
     "name": "Doughit",
-    "description": "Knead, shape, and bake dough to complete satisfying food challenges.",
+    "description": "Published game with over 5M download on Android And IOs",
     "genre": "Puzzle / Casual"
   },
   {
     "folderName": "002_EscapeMotel",
     "youtubeLink": "https://youtu.be/jN1c1P7Wf-w",
     "name": "Escape Motel",
-    "description": "Solve puzzles and uncover clues to escape a mysterious motel.",
-    "genre": "Puzzle / Adventure"
+    "description": "A diffrent Genra i wanted to explore after the success of the Escape simulator game on steam, unfortunately not very monitizable on Mobile .",
+    "genre": "Puzzle / Escape room"
   },
   {
     "folderName": "003_HouseCleaner",
     "youtubeLink": "https://youtu.be/ExmIIEgqKwc",
     "name": "House Cleaner",
-    "description": "Clean messy rooms and restore houses to their former glory.",
+    "description": "Clean messy rooms and restore houses to their former glory. was a very chalenging game to make on a technical aspect , i had to use Compute shaders for the first time (big thanks to Sebastian Lague for the YT tutorials)",
     "genre": "Simulation / Casual"
   },
   {
     "folderName": "004_IdleDayCare",
     "youtubeLink": "https://youtu.be/mmK7avKcL7o",
     "name": "Idle Day Care",
-    "description": "Manage a daycare, upgrade facilities, and keep kids happy.",
+    "description": "Manage a daycare, upgrade facilities, and keep kids happy. fun Little IDLE arcade game ",
     "genre": "Idle / Management"
   },
   {
     "folderName": "005_KnittingFactory",
     "youtubeLink": "https://youtu.be/mFHif1kNOa0",
     "name": "Knitting Factory",
-    "description": "Run a knitting factory and produce colorful clothing items.",
+    "description": "Run a knitting factory and produce colorful clothing items. well i love making Factory games clearly",
     "genre": "Idle / Simulation"
   },
   {
     "folderName": "006_PinlogPuzzle",
     "youtubeLink": "https://youtu.be/MRQNFc-VVEA",
     "name": "Pinlog Puzzle",
-    "description": "Pull the right pins to solve clever logic-based puzzles.",
+    "description": "Pull the right pins to solve clever logic-based puzzles. Inspired by a tiktok physical puzzle trend ",
     "genre": "Puzzle"
   },
   {
     "folderName": "007_HexaHeroes",
     "youtubeLink": "https://youtu.be/tyJm_VeNhhc",
     "name": "Hexa Heroes",
-    "description": "Merge heroes on a hex grid to build a powerful team.",
+    "description": "Merge heroes on a hex grid to build a powerful team. inspired by an old game ",
     "genre": "Strategy / Puzzle"
   },
   {
@@ -59,70 +59,70 @@
     "folderName": "009_RocketBattleground",
     "youtubeLink": null,
     "name": "Rocket Battleground",
-    "description": "Fast-paced rocket-based battles in explosive arenas.",
+    "description": "Fast-paced rocket-based battles in explosive arenas. one of the first solo developed mobile games i worked on",
     "genre": "Action"
   },
   {
     "folderName": "010_RailIt",
     "youtubeLink": "https://youtu.be/ugNiB2gWt-I",
     "name": "Rail It",
-    "description": "Build railway paths and guide trains safely to their destination.",
+    "description": "Build railway paths and guide trains safely to their destination. a little juicy puzzle game",
     "genre": "Puzzle"
   },
   {
     "folderName": "011_SeniorTime",
     "youtubeLink": "https://youtu.be/Mc5JnvMPRJI",
     "name": "Senior Time",
-    "description": "Help seniors complete daily activities through fun mini-games.",
-    "genre": "Casual"
+    "description": "Inspired by SUPERHOT, i wanted to make a Time control hypercasual game where you control time by moving.",
+    "genre": "hypercasual"
   },
   {
     "folderName": "012_SlicingLand",
     "youtubeLink": "https://youtu.be/Cx7vafyRKbg",
     "name": "Slicing Land",
-    "description": "Slice obstacles and objects to clear levels with precision.",
+    "description": "Slice obstacles and objects to clear levels with precision. Inspired by the Slicing ASMR trend at the time,  IDLE Arcade game ",
     "genre": "Arcade / Casual"
   },
   {
     "folderName": "013_SpiderSaw",
     "youtubeLink": "https://youtu.be/bPGdZa2anic",
     "name": "Spider Saw",
-    "description": "Control spinning saws to defeat enemies and overcome traps.",
+    "description": "Spider ball but slices things ",
     "genre": "Action / Puzzle"
   },
   {
     "folderName": "014_SuperPunchArena",
     "youtubeLink": "https://youtu.be/lGPxSAlG55M",
     "name": "Super Punch Arena",
-    "description": "Punch enemies out of the arena in chaotic combat matches.",
+    "description": "Punch enemies out of the arena in chaotic combat matches. made in the peak of the Ragdoll mechanics hype",
     "genre": "Action / Fighting"
   },
   {
     "folderName": "015_WifeCarryRace",
     "youtubeLink": "https://youtu.be/FxbFjXvZvVI",
     "name": "Wife Carry Race",
-    "description": "Race through obstacles while carrying your partner.",
+    "description": "Race through obstacles while carrying your partner. inspired by a irl sport of the same name",
     "genre": "Arcade / Racing"
   },
   {
     "folderName": "016_WireUp",
     "youtubeLink": "https://youtu.be/CCDvoC-uhME",
     "name": "Wire Up",
-    "description": "Connect wires correctly to power up devices and solve puzzles.",
+    "description": "Connect wires correctly to power up devices and solve puzzles. Inspired by Ooglians an unpolished game on steam with a great idea but never made it to Full release",
     "genre": "Puzzle"
   },
   {
     "folderName": "017_WordHarvest",
     "youtubeLink": "https://youtu.be/5o93vb78V6U",
     "name": "Word Harvest",
-    "description": "Harvest crops by forming words from letter grids.",
+    "description": "Harvest crops by forming words from letter grids. Scribblenauts inspired puzzle game Prototype ",
     "genre": "Word / Puzzle"
   },
   {
     "folderName": "018_WreckingBall_IO",
     "youtubeLink": "https://youtu.be/iWq_KgZItxo",
     "name": "Wrecking Ball IO",
-    "description": "Swing a wrecking ball and destroy opponents in multiplayer arenas.",
+    "description": "Swing a wrecking ball and destroy opponents in multiplayer arenas. this was a 2 day Prototype couldn't figuere out what to do with it next so i abandoned it :/ ",
     "genre": "Action / IO"
   },
   {
@@ -136,7 +136,7 @@
     "folderName": "020_PlanetWars",
     "youtubeLink": "https://youtu.be/HfJiJR0HPC8",
     "name": "Planet Wars",
-    "description": "Conquer planets and outsmart enemies in space battles.",
+    "description": "Conquer planets and outsmart enemies in space battles. i got oppsessed by physics on a sphere for a while and i made this game",
     "genre": "Strategy"
   },
   {
@@ -187,6 +187,13 @@
     "name": "kik schnappchenjagd",
     "description": "Cat Escape game made for Kik (German grocerie store chaine)as a Freelance job for Tabbler GmBh ",
     "genre": "Puzzle"
+  },
+  {
+    "folderName": "028_MyLittleDomain",
+    "youtubeLink": "https://youtu.be/b07q552Re3M",
+    "name": "My little domain",
+    "description": "An out of scope idea inspired by Cult of the lamb & My little planet & a bit of minecraft , that i will get back to someday (Maybe), All assets other than some FX & SFX are made by me",
+    "genre": "RPG"
   }
   
 ]
