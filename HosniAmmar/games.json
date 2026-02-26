@@ -202,5 +202,19 @@
     "name": "Poker Plates",
     "description": "Balatro meets fruits theme Hybrid casual game",
     "genre": "Card"
+  },
+  {
+	"folderName": "030_NanoCart",
+    "youtubeLink": "https://youtu.be/Op59_GP3Aeo",
+    "name": "NanoCart",
+    "description": "Puzzle game",
+    "genre": "Puzzle"
+  },
+  {
+    "folderName": "031_SlotsHero",
+    "youtubeLink": "https://youtu.be/D7d9jG79yOE",
+    "name": "Slots Hero",
+    "description": "Arcade adventure slots machine game inspired by Slots&Daggers",
+    "genre": "Arcade/adventure"
   }
 ]

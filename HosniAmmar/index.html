@@ -218,12 +218,12 @@
       if (url.includes('youtu.be/')) return url.split('youtu.be/')[1];
       return url.split('v=')[1];
     }
-
     fetch('./games.json')
       .then(res => res.json())
       .then(games => {
         const carousel = document.getElementById('carousel');
         const grid = document.getElementById('gamesGrid');
+		games.reverse(); 
 
         games.forEach(game => {
           // Carousel
