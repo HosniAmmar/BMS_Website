@@ -243,10 +243,14 @@
           // Grid
           const card = document.createElement('div');
           card.className = 'game-card';
-          card.innerHTML = `
-            <img src="../Games/${game.folderName}/Icon.png" alt="${game.name}" />
-            <h3>${game.name}</h3>
-          `;
+         card.innerHTML = `
+<img src="${game.icon}">
+<h3>${game.title}</h3>
+<p>${game.developer}</p>
+<p>${game.platform}</p>
+<p>⭐ ${game.score}</p>
+<a href="${game.url}" target="_blank">Store Page</a>
+`;
           card.onclick = () => openModal(game);
           grid.appendChild(card);
         });
