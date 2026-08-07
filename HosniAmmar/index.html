@@ -161,7 +161,55 @@
     }
 
     .close:hover { color: white; }
+/* ===== Assets ===== */
 
+.assets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.asset-card {
+  display: block;
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.asset-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.asset-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.asset-info {
+  padding: 16px;
+}
+
+.asset-info h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.asset-info p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.asset-info span {
+  color: var(--accent);
+  font-size: 13px;
+}
   </style>
 </head>
 <body>
@@ -187,6 +235,32 @@
 <iframe frameborder="0" src="https://itch.io/embed/4514338?border_width=5&amp;dark=true" width="560" height="175"><a href="https://brokenmugstudio.itch.io/planet-scaper">Planet Scaper by BrokenMugStudio</a></iframe>
   
     </section>
+	<!-- ===== Assets ===== -->
+<section>
+  <h2>Assets</h2>
+
+  <div class="assets-grid">
+
+    <a
+      class="asset-card"
+      href="https://assetstore.unity.com/packages/vfx/shaders/3d-interactive-grass-389258"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src="./Assets/3dinteractivegrass.jpg"
+        alt="3D Interactive Grass"
+      />
+
+      <div class="asset-info">
+        <h3>3D Interactive Grass</h3>
+        <p>Unity • URP • Shaders • VFX</p>
+        <span>View on Unity Asset Store →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
 
   <!-- ===== Carousel ===== -->
   
