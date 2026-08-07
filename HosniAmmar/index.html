@@ -171,17 +171,25 @@
     <img src="./me.jpg" alt="Hosni Ammar" class="avatar" />
     <div class="bio">
       <h1>Hosni Ammar</h1>
-      <div class="subtitle">Unity Game Developer • Hyper-Casual & Casual • Open to Relocation</div>
+      <div class="subtitle">Unity Game Developer • Hyper-Casual & Casual & Indie </div>
       <p>
-        Unity Game Developer with 5+ years of experience crafting polished mobile and indie games.
+        Unity Game Developer with 7+ years of experience crafting polished mobile and indie games.
         Solo developer of <strong>Dough it!</strong> (5M+ downloads) and contributor to multiple
         successful hyper-casual and Web3 titles. Experienced in rapid prototyping, performance
         optimization, and full-cycle game development.
       </p>
+	  
+
     </div>
   </section>
+    <section>
+    <h2>Browser Games</h2>
+<iframe frameborder="0" src="https://itch.io/embed/4514338?border_width=5&amp;dark=true" width="560" height="175"><a href="https://brokenmugstudio.itch.io/planet-scaper">Planet Scaper by BrokenMugStudio</a></iframe>
+  
+    </section>
 
   <!-- ===== Carousel ===== -->
+  
   <section>
     <h2>Featured Games</h2>
     <div class="swiper">
@@ -244,13 +252,10 @@
           const card = document.createElement('div');
           card.className = 'game-card';
          card.innerHTML = `
-<img src="${game.icon}">
-<h3>${game.title}</h3>
-<p>${game.developer}</p>
-<p>${game.platform}</p>
-<p>⭐ ${game.score}</p>
-<a href="${game.url}" target="_blank">Store Page</a>
-`;
+            <img src="../Games/${game.folderName}/Icon.png" alt="${game.name}" />
+            <h3>${game.name}</h3>
+          `;
+
           card.onclick = () => openModal(game);
           grid.appendChild(card);
         });
@@ -293,5 +298,11 @@
       document.getElementById('modalVideo').src = '';
     }
   </script>
+      <div class="bio">
+
+  <div class="subtitle">Email : HosniAmmar@gmail.com</div>
+	  <div class="subtitle">Phone : +216 95 200 788</div>
+	  <div class="subtitle">Location : Tunis, Tunisia</div>
+	  </div>
 </body>
 </html>
