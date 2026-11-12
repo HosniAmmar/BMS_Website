@@ -1,99 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Broken Mug Studio</title>
-  <link rel="icon" href="./Resources/Images/Icon_64x64.png" class="">
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Mochiy+Pop+One&family=Noto+Sans+Old+South+Arabian&family=Reggae+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Broken Mug Studio – Indie Game Studio</title>
+  <meta name="description" content="Broken Mug Studio is an independent game studio from Tunis making mobile and PC games, including Dough it! (5M+ players) and the upcoming Steam party game Plotting Puppets." />
+  <link rel="icon" href="./Resources/Images/Icon_64x64.png" />
 
+  <!-- Open Graph -->
+  <meta property="og:title" content="Broken Mug Studio" />
+  <meta property="og:description" content="Independent game studio from Tunis. Makers of Dough it! and the upcoming Plotting Puppets." />
+  <meta property="og:image" content="./HosniAmmar/Assets/PlottingPuppets.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
-<div class="scrolling-container">
-    <div class="grid">
-      <!-- Icons looped horizontally here -->
+
+  <!-- ===== Nav ===== -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="./Resources/Images/BrokenMugLogo.webp" alt="" />
+        <span>Broken Mug <b>Studio</b></span>
+      </a>
+      <div class="nav-links">
+        <a href="#upcoming">Upcoming</a>
+        <a href="#games">Games</a>
+        <a href="#studio">Studio</a>
+        <a href="#team">Team</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero: scrolling wall of our game icons ===== -->
+  <header class="hero" id="top">
+    <div class="icon-wall" id="iconWall" aria-hidden="true"></div>
+    <div class="hero-fade"></div>
+
+    <div class="container hero-content">
+      <div class="hero-card">
+        <img class="hero-logo" src="./Resources/Images/BrokenMugLogo.webp" alt="Broken Mug Studio" />
+        <span class="pill"><span class="dot"></span> Indie game studio · Tunis, Tunisia</span>
+        <h1>We make games that are <span class="sticker-text">fun to break.</span></h1>
+        <p>
+          Broken Mug Studio is an independent studio crafting playful mobile and PC games:
+          juicy puzzles, chaotic party games and experiments that reach millions of players.
+        </p>
+        <div class="hero-actions">
+          <a href="#upcoming" class="btn btn-primary"><i class="fa-solid fa-bomb"></i> Plotting Puppets</a>
+          <a href="#games" class="btn btn-ghost"><i class="fa-solid fa-gamepad"></i> Our games</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat"><b>5M+</b><span>Players on Dough it!</span></div>
+        <div class="stat"><b id="gameCount">30+</b><span>Games &amp; prototypes</span></div>
+        <div class="stat"><b>2021</b><span>Making games since</span></div>
+        <div class="stat"><b>1</b><span>Upcoming Steam game</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Upcoming: Plotting Puppets ===== -->
+  <section id="upcoming">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Coming soon to Steam</span>
+        <h2>Our next game</h2>
+      </div>
+
+      <article class="pp-card reveal">
+        <div class="pp-art">
+          <img src="./HosniAmmar/Assets/PlottingPuppets.jpg" alt="Plotting Puppets key art: handmade puppets around a tavern table with a bomb" loading="lazy" />
+          <div class="badges">
+            <span class="badge hot"><i class="fa-solid fa-fire"></i> In development</span>
+            <span class="badge steam"><i class="fa-brands fa-steam"></i> Steam</span>
+          </div>
+        </div>
+        <div class="pp-body">
+          <div class="pp-title">
+            <img src="./HosniAmmar/Assets/PlottingPuppets_Icon.jpg" alt="" loading="lazy" />
+            <div>
+              <h3>Plotting Puppets</h3>
+              <p class="pp-tagline">One bomb. Five friends. <span>Zero trust.</span></p>
+            </div>
+          </div>
+          <p>
+            A bomb-defusing party game for 3–5 friends. Handmade puppets sit around a tavern table,
+            and one or two of them are secretly trying to blow everyone up. Claim your wire cards,
+            lie if you dare, and cut the greens before the red one goes off.
+          </p>
+          <div class="pp-facts">
+            <span><i class="fa-solid fa-users"></i> 3–5 players</span>
+            <span><i class="fa-solid fa-globe"></i> Online multiplayer</span>
+            <span><i class="fa-solid fa-desktop"></i> PC</span>
+          </div>
+          <div class="pp-actions">
+            <!-- TODO: replace with the Steam store link once it is live -->
+            <span class="btn btn-soon"><i class="fa-brands fa-steam"></i> Steam page coming soon</span>
+            <a class="btn btn-light" href="https://youtube.com/shorts/6v07CMr3xDw" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> Watch the teaser</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Games ===== -->
+  <section id="games" class="band band-lilac">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our games</span>
+        <h2>Shipped games &amp; prototypes</h2>
+        <p>From a 5-million-player hit to weekend experiments. Tap a game to watch it in action.</p>
+      </div>
+
+      <!-- Flagship -->
+      <article class="flagship reveal">
+        <div class="flagship-art">
+          <img src="./Games/001_Doughit/Banner.png" alt="Dough it! banner: a pink doughnut on a conveyor belt" loading="lazy" />
+        </div>
+        <div class="flagship-body">
+          <span class="badge-light"><i class="fa-solid fa-trophy"></i> Our biggest hit</span>
+          <h3><img src="./Games/001_Doughit/Icon.png" alt="" loading="lazy" /> Dough it!</h3>
+          <p>A satisfying puzzle game about making doughnuts, published on Android and iOS and played by <strong>over 5 million people</strong> worldwide.</p>
+          <div class="flagship-tags">
+            <span><i class="fa-brands fa-android"></i> Android</span>
+            <span><i class="fa-brands fa-apple"></i> iOS</span>
+            <span><i class="fa-solid fa-puzzle-piece"></i> Puzzle / Casual</span>
+          </div>
+          <button class="btn btn-ghost" data-video="lb8d-NzS9ls" data-title="Dough it!"><i class="fa-solid fa-play"></i> Watch gameplay</button>
+        </div>
+      </article>
+
+      <div class="games-grid reveal" id="gamesGrid"></div>
+      <div class="games-more reveal">
+        <button class="btn btn-ghost" id="showAll"><i class="fa-solid fa-plus"></i> Show all games</button>
+        <a class="btn btn-ghost" href="./HosniAmmar/#games"><i class="fa-solid fa-book-open"></i> Full archive &amp; stories</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Studio ===== -->
+  <section id="studio">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The studio</span>
+        <h2>Small studio, lots of games</h2>
+        <p>Founded in 2021 in Tunis, Broken Mug Studio focuses on mobile and experimental projects, built fast and polished hard.</p>
+      </div>
+
+      <div class="what-grid reveal">
+        <div class="what-card" style="--c: var(--peach)">
+          <span class="what-icon"><i class="fa-solid fa-gamepad"></i></span>
+          <h3>Original games</h3>
+          <p>Our own titles for mobile and PC, from hyper-casual hits like Dough it! to our multiplayer Steam party game.</p>
+        </div>
+        <div class="what-card" style="--c: var(--blue-soft)">
+          <span class="what-icon"><i class="fa-solid fa-bolt"></i></span>
+          <h3>Rapid prototyping</h3>
+          <p>Dozens of gameplay prototypes across genres and mechanics, built quickly to find what's fun and test it with players.</p>
+        </div>
+        <div class="what-card" style="--c: var(--mint)">
+          <span class="what-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+          <h3>Tech &amp; tools</h3>
+          <p>Custom Unity editor tools, procedural systems, shaders and optimized mobile pipelines that make production faster.</p>
+        </div>
+      </div>
+
+      <div class="partners reveal">
+        <span class="partners-label">We've worked with publishers including</span>
+        <div class="partner-list">
+          <span class="partner">Kwalee</span>
+          <span class="partner">ZPLAY</span>
+          <span class="partner">Lion Studios</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Team ===== -->
+  <section id="team" class="band band-mint">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The team</span>
+        <h2>Meet the founder</h2>
+      </div>
+      <div class="founder reveal">
+        <div class="founder-photo"><img src="./HosniAmmar/me.jpg" alt="Hosni Ammar" loading="lazy" /></div>
+        <div class="founder-body">
+          <h3>Hosni Ammar</h3>
+          <span class="founder-role">Founder &amp; Game Developer</span>
+          <p>
+            Unity developer with 7+ years of experience shipping mobile games with international
+            publishers. Hosni leads the studio's design and development, mentors junior developers,
+            and is currently building Plotting Puppets.
+          </p>
+          <div class="founder-actions">
+            <a class="btn btn-primary" href="./HosniAmmar/"><i class="fa-solid fa-user"></i> View portfolio</a>
+            <a class="btn btn-ghost" href="https://www.artstation.com/hosniammar" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-artstation"></i> ArtStation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact & socials ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact reveal">
+        <div class="contact-main">
+          <span class="eyebrow">Say hello</span>
+          <h2>Let's make something fun</h2>
+          <p>Publishing, collaborations, press or just want to talk games? We'd love to hear from you.</p>
+          <div class="contact-list">
+            <a class="contact-item" href="mailto:contact@BrokenMugStudio.tn">
+              <i class="fa-solid fa-envelope"></i>
+              <div><small>Email</small>contact@BrokenMugStudio.tn</div>
+            </a>
+            <a class="contact-item" href="tel:+21695200788">
+              <i class="fa-solid fa-phone"></i>
+              <div><small>Phone</small>+216 95 200 788</div>
+            </a>
+            <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=Immeuble+Tamayouz+Centre+Urbain+Nord+Tunis" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-location-dot"></i>
+              <div><small>Studio</small>A1-1 Immeuble Tamayouz, Centre Urbain Nord, 1082 Tunis, Tunisia</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="socials">
+          <h3>Follow us</h3>
+          <div class="social-grid">
+            <a class="social" style="--c: #c9dcf7" href="https://www.facebook.com/BrokenMugGameStudio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+            <a class="social" style="--c: #f6d3e6" href="https://www.Instagram.com/BrokenMugStudio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a>
+            <a class="social" style="--c: #ffd9c7" href="https://www.youtube.com/channel/UCjmMisN-4wpuzk0ADbHvAQQ" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i><span>YouTube</span></a>
+            <a class="social" style="--c: #d6e4f3" href="https://www.linkedin.com/company/broken-mug-studio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
+            <a class="social" style="--c: #c4ead8" href="https://www.tiktok.com/@brokenmugstudio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></a>
+            <a class="social" style="--c: #fbeaa8" href="https://www.artstation.com/hosniammar" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-artstation"></i><span>ArtStation</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <img src="./Resources/Images/BrokenMugLogo.webp" alt="Broken Mug Studio" loading="lazy" />
+      <div class="footer-links">
+        <a href="./Privacy/Privacy.html">Privacy Policy</a>
+        <a href="./Privacy/TermsAndConditions.html">Terms &amp; Conditions</a>
+        <a href="./HosniAmmar/">Founder portfolio</a>
+      </div>
+      <small>© <span id="year"></span> Broken Mug Studio · Tunis, Tunisia</small>
+    </div>
+  </footer>
+
+  <!-- ===== Video modal ===== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-head">
+        <img id="modalIcon" alt="" />
+        <div>
+          <h2 id="modalTitle"></h2>
+          <span id="modalGenre"></span>
+        </div>
+      </div>
+      <div class="modal-video"><iframe id="modalVideo" title="Gameplay video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     </div>
   </div>
 
-  <div class="content-panel">
-    <div class="logo-container">
-      <img src="./Resources/Images/Icon_4096x2304_Text_8BIT_Compressed.png" alt="Company Logo" />
-    </div>
-	
-    <div class="company-info">
-      <h1 class="lilita-one-regular">ABOUT</h1>
-      <p class="lilita-one-regular">We create innovative gaming solutions. Our goal is to craft exciting, engaging experiences for players worldwide.</p>
-    </div>
-	
-    <div class="contact-links">
-	<section class="bg-media bg-section" id="media">
-        <div class="container-fluid">
-            <h2 class="lilita-one-regular">SOCIALS</h2>
-
-            <div class="row media-round-3 slideanim slide">
-                <div class="col-sm-4 text-center round">
-                    <div class="media-round ">
-                       <a href="https://www.facebook.com/BrokenMugGameStudio" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-                    </div>
-                    <h5>Facebook</h5>
-                </div>
-                <div class="col-sm-4 text-center round">
-                    <div class="media-round">
-                      <a href="https://www.Instagram.com/BrokenMugStudio" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    </div>    
-                    <h5>Instagram</h5>
-                </div>
-                <div class="col-sm-4 text-center round">
-                    <div class="media-round ">
-                        <a href="https://www.youtube.com/channel/UCjmMisN-4wpuzk0ADbHvAQQ"><i class="fa-brands fa-youtube"></i></a>
-                    </div>
-                    <h5>Youtube</h5>
-                </div>
-				<div class="col-sm-4 text-center round">
-                    <div class="media-round ">
-                        <a href="https://www.linkedin.com/company/broken-mug-studio"><i class="fa-brands fa-linkedin"></i></a>
-                    </div>
-                    <h5>LinkedIn</h5>
-                </div>
-				<div class="col-sm-4 text-center round">
-                    <div class="media-round ">
-                        <a href="https://www.tiktok.com/@brokenmugstudio"><i class="fa-brands fa-tiktok"></i></a>
-                    </div>
-                    <h5>TikTok</h5>
-                </div>
-				<div class="col-sm-4 text-center round">
-                    <div class="media-round ">
-                        <a href="https://www.artstation.com/hosniammar"><i class="fa-brands fa-artstation"></i></a>
-                    </div>
-                    <h5>Art Station</h5>
-                </div>
-				
-				
-            </div>
-        </div>
-    </section>
-	<div class="footer-items">
-	            <h2 class="lilita-one-regular">CONTACT</h2>
-
-                        <address>
-                              
-                                <i class="fa fa-phone address"></i> +216 95 200 788
-                                <br>
-                                 <a href="contact@BrokenMugStudio.tn" target="_blank"><i class="fa fa-envelope address"></i> contact@BrokenMugStudio.tn</a>
-								 <p>A1-1 Immeuble Tamayouz,
-                                Centre Urbain Nord,Tunis,
-								 1082,
-                                Tunisia<p>
-                        </address>
-                    </div>
-      
-    </div>
-  <script src="script.js"></script>
-  <script src="https://kit.fontawesome.com/4529492dc1.js" crossorigin="anonymous"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
