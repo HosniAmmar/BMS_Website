@@ -94,6 +94,7 @@ const modal = document.getElementById('modal');
 function openModal(name, genre, link, icon) {
   const id = getYouTubeId(link);
   if (!id) return;
+  window.track?.('game_video_open', { game: name, genre: genre || '' });
   document.getElementById('modalTitle').textContent = name;
   document.getElementById('modalGenre').textContent = genre || '';
   document.getElementById('modalIcon').src = icon || '';

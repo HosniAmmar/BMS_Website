@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Lilita+One&display=swap" rel="stylesheet" />
 
+  <!-- Analytics -->
+  <script src="../Resources/JS/analytics.js?v=3" defer></script>
+
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
@@ -1630,6 +1633,7 @@
 
     function openModal(game) {
       const modal = document.getElementById('modal');
+      window.track?.('game_video_open', { game: game.name, genre: game.genre || '' });
       document.getElementById('modalTitle').textContent = game.name;
       document.getElementById('modalGenre').textContent = game.genre || '';
       document.getElementById('modalDescription').textContent = game.description || 'More details coming soon.';
@@ -1661,6 +1665,7 @@
     function playShowreel() {
       const facade = document.getElementById('showreelPlay');
       if (!facade) return;
+      window.track?.('showreel_play', { video: facade.dataset.video });
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube.com/embed/' + facade.dataset.video + '?autoplay=1&rel=0';
       iframe.title = 'Hosni Ammar game dev showreel';
