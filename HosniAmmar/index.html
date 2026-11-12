@@ -3,487 +3,1683 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hosni Ammar – Game Portfolio</title>
+  <title>Hosni Ammar – Game Developer Portfolio</title>
+  <meta name="description" content="Hosni Ammar – Unity game developer with 7+ years of experience. Creator of Dough it! (5M+ downloads) and the upcoming Steam game Plotting Puppets." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <!-- Swiper (Carousel) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" />
 
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --text: #eaeaf0;
-      --muted: #9aa0b4;
-      --accent: #7c9cff;
+      /* Broken Mug Studio pastel palette */
+      --bg: #f7eff6;          /* pale lilac cream */
+      --lilac: #dbbbd4;       /* logo background */
+      --lilac-soft: #ecd9e8;
+      --blue: #a3bfdd;        /* mug, light side */
+      --blue-soft: #d6e4f3;
+      --blue-deep: #4f6db8;   /* mug, shadow side */
+      --mint: #c4ead8;
+      --peach: #ffd9c7;
+      --butter: #fbeaa8;
+      --ink: #1f1a26;         /* sticker outline */
+      --card: #fffdfe;
+      --card-solid: #fffdfe;
+      --border: rgba(31, 26, 38, 0.12);
+      --border-strong: var(--ink);
+      --text: #2a2433;
+      --muted: #6e6680;
+      --accent: var(--blue-deep);
+      --accent-2: #b98ab0;
+      --hot: #f29b84;
+      --radius: 20px;
+      --maxw: 1180px;
+      --pop: 4px 4px 0 var(--ink);
+      --pop-lg: 6px 6px 0 var(--ink);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-    }
-.career-museum-link {
-    padding: 35px 20px;
-}
-
-.museum-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 900px;
-    margin: auto;
-    padding: 35px 45px;
-    overflow: hidden;
-
-    color: white;
-    text-decoration: none;
-
-    background: linear-gradient(135deg, #3b2b24, #73513c);
-    border: 4px solid #d6a75c;
-    border-radius: 18px;
-
-    box-shadow:
-        0 8px 0 #241a16,
-        0 12px 25px rgba(0,0,0,0.35);
-
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.museum-card:hover {
-    color: white;
-    text-decoration: none;
-    transform: translateY(-5px);
-    box-shadow:
-        0 13px 0 #241a16,
-        0 18px 30px rgba(0,0,0,0.4);
-}
-
-.museum-card-content {
-    position: relative;
-    z-index: 2;
-}
-
-.museum-eyebrow {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 13px;
-    letter-spacing: 3px;
-    opacity: 0.75;
-}
-
-.museum-card h2 {
-    margin: 0 0 10px;
-    font-size: 32px;
-}
-
-.museum-card p {
-    max-width: 550px;
-    margin-bottom: 20px;
-    font-size: 16px;
-}
-
-.museum-button {
-    display: inline-block;
-    padding: 10px 18px;
-
-    color: #3b2b24;
-    background: #f5d98b;
-    border-radius: 8px;
-
-    font-family: 'Lilita One', sans-serif;
-    font-size: 16px;
-}
-
-.museum-icon {
-    position: relative;
-    z-index: 2;
-    font-size: 90px;
-    opacity: 0.25;
-    transform: rotate(-5deg);
-}
-
-@media (max-width: 600px) {
-    .museum-card {
-        padding: 28px 25px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .museum-card h2 {
-        font-size: 25px;
+    /* Soft pastel blobs + dotted paper texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 1px 1px, rgba(31, 26, 38, .07) 1px, transparent 0) 0 0 / 22px 22px,
+        radial-gradient(700px 480px at 8% -5%, rgba(219, 187, 212, .75), transparent 65%),
+        radial-gradient(640px 460px at 100% 12%, rgba(163, 191, 221, .55), transparent 65%),
+        radial-gradient(600px 420px at 50% 110%, rgba(196, 234, 216, .45), transparent 65%),
+        var(--bg);
     }
 
-    .museum-icon {
-        display: none;
+    a { color: inherit; }
+    img { max-width: 100%; }
+
+    h1, h2, h3 { font-family: 'Fredoka', 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.12; margin: 0; }
+
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+    section[id] { scroll-margin-top: 76px; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
-}
-    h1, h2 { margin: 0 0 12px 0; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--lilac);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 { font-size: clamp(28px, 4vw, 40px); }
+    .section-head p { color: var(--muted); margin: 6px 0 0; max-width: 540px; }
 
-    section { padding: 40px 24px; max-width: 1200px; margin: auto; }
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--pop);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--pop-lg); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-primary { background: var(--blue); color: var(--ink); }
+    .btn-ghost { background: var(--card); color: var(--ink); }
+    .btn-steam { background: linear-gradient(135deg, #2a475e, #1b2838); color: #fff; }
 
-    /* ===== Header ===== */
-    .header {
+    /* ===== Nav ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(247, 239, 246, 0.82);
+      border-bottom: 2px solid var(--ink);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      object-fit: cover;
+    }
+    .brand-name span { color: var(--blue-deep); }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      transition: background .2s, border-color .2s;
+    }
+    .nav-links a:hover { background: var(--lilac-soft); }
+    .nav-links a.nav-cta { background: var(--blue); border-color: var(--ink); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+    @media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+    /* ===== Hero ===== */
+    .hero { padding: 72px 0 40px; }
+    .hero-grid {
       display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 24px;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 48px;
       align-items: center;
     }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text);
+      padding: 6px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--mint);
+      box-shadow: 2px 2px 0 var(--ink);
+      margin-bottom: 22px;
+    }
+    .status-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #2fbf71;
+      border: 1.5px solid var(--ink);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(47, 191, 113, .55); }
+      70% { box-shadow: 0 0 0 9px rgba(47, 191, 113, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(47, 191, 113, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    /* Sticker-style name, echoing the logo lettering */
+    .gradient-text {
+      color: #fff;
+      -webkit-text-stroke: 2px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 4px 4px 0 var(--blue);
+      white-space: nowrap;
+    }
+    .hero .role { font-size: clamp(17px, 2.2vw, 20px); color: var(--text); font-weight: 600; margin: 0 0 16px; }
+    .hero .bio { color: var(--muted); max-width: 580px; margin: 0 0 28px; }
+    .hero .bio strong { color: var(--text); }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
-    .avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
+    .hero-visual { position: relative; justify-self: center; }
+    .avatar-wrap {
+      position: relative;
+      width: min(320px, 70vw);
+      aspect-ratio: 1;
+      border-radius: 32px;
+      padding: 10px;
+      background: var(--lilac);
+      border: 3px solid var(--ink);
+      transform: rotate(-3deg);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .avatar-wrap img {
+      width: 100%; height: 100%;
       object-fit: cover;
-      border: 3px solid var(--accent);
+      border-radius: 22px;
+      border: 2.5px solid var(--ink);
+      display: block;
+      background: var(--card);
+    }
+    .floating-tag {
+      position: absolute;
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      font-size: 13px; font-weight: 700;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      animation: float 5s ease-in-out infinite;
+    }
+    .floating-tag i { color: var(--blue-deep); }
+    .floating-tag.t1 { left: -30px; bottom: 34px; background: var(--blue-soft); }
+    .floating-tag.t2 { right: -24px; top: 26px; animation-delay: -2.5s; background: var(--peach); }
+    .floating-tag.t2 i { color: #d4553e; }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 56px;
+    }
+    .stat {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--c, var(--card));
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--pop);
+    }
+    .stat:nth-child(1) { --c: var(--lilac-soft); }
+    .stat:nth-child(2) { --c: var(--blue-soft); }
+    .stat:nth-child(3) { --c: var(--mint); }
+    .stat:nth-child(4) { --c: var(--peach); }
+    .stat b {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      color: var(--ink);
+    }
+    .stat span { color: var(--text); font-size: 14px; font-weight: 500; }
+
+    @media (max-width: 860px) {
+      .hero { padding-top: 44px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { order: -1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .floating-tag.t1 { left: -8px; }
+      .floating-tag.t2 { right: -8px; }
     }
 
-    .bio p { color: var(--muted); line-height: 1.6; }
+    /* ===== Upcoming: Plotting Puppets ===== */
+    .spotlight {
+      --felt: #2f7d4f;
+      --wire-red: #ff4d4d;
+      --wire-green: #4ade80;
+      --brass: #f5d98b;
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 217, 139, .25);
+      background:
+        radial-gradient(700px 360px at 85% 100%, rgba(47, 125, 79, .22), transparent 60%),
+        radial-gradient(600px 300px at 0% 60%, rgba(255, 140, 60, .12), transparent 60%),
+        linear-gradient(180deg, #1a130f, #120f0d);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+    }
+    .spotlight-hero {
+      position: relative;
+      aspect-ratio: 1671 / 941;
+      max-height: 640px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .spotlight-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 6s ease;
+    }
+    .spotlight:hover .spotlight-hero img { transform: scale(1.03); }
+    .spotlight-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(18, 15, 13, .85) 88%, #120f0d);
+      pointer-events: none;
+    }
+    .spotlight-hero .badges {
+      position: absolute;
+      left: 24px;
+      top: 22px;
+      z-index: 2;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(10, 8, 7, .7);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+    }
+    .badge.hot { border-color: rgba(255, 122, 89, .55); color: #ffb39f; }
+    .badge.steam { border-color: rgba(102, 192, 244, .5); color: #9fd8f7; }
 
-    .subtitle {
-      color: var(--accent);
-      margin-top: 4px;
-      font-size: 14px;
+    .spotlight-body {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 40px;
+      padding: 8px 40px 44px;
+      margin-top: -40px;
+      z-index: 1;
+    }
+    .pp-title { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .pp-title img {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      border: 2px solid rgba(245, 217, 139, .5);
+      box-shadow: 0 10px 24px rgba(0,0,0,.5);
+    }
+    .spotlight h3 {
+      font-family: 'Lilita One', 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4.5vw, 46px);
+      letter-spacing: .01em;
+      color: #fbf3e4;
+    }
+    .pp-tagline {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(18px, 2.4vw, 22px);
+      color: var(--brass);
+      margin: 0 0 14px;
+    }
+    .pp-tagline .r { color: var(--wire-red); }
+    .spotlight p { color: #d4cbbd; margin: 0 0 16px; }
+    .spotlight p strong { color: #fbf3e4; }
+
+    .pp-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 26px; }
+    .pp-fact {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      font-size: 14px; font-weight: 600;
+    }
+    .pp-fact i { color: var(--brass); }
+
+    .pp-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px; }
+    .pp-role {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.08);
+      border-top: 3px solid var(--c);
+    }
+    .pp-role h4 { margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+    .pp-role h4 i { color: var(--c); }
+    .pp-role p { font-size: 13.5px; margin: 0; color: #b9b0a3; line-height: 1.5; }
+
+    .pp-why { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+    .pp-why li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; color: #d4cbbd; font-size: 15px; }
+    .pp-why li i { color: var(--wire-green); margin-top: 5px; font-size: 13px; }
+    .pp-why b { color: #fbf3e4; }
+
+    .spotlight-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-soon {
+      background: rgba(102, 192, 244, .08);
+      border-color: rgba(102, 192, 244, .35);
+      color: #9fd8f7;
+      cursor: default;
+    }
+    .btn-soon:hover { transform: none; }
+
+    .pp-video {
+      align-self: start;
+      position: sticky;
+      top: 88px;
+    }
+    .pp-video .phone {
+      aspect-ratio: 9 / 16;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid #2a211b;
+      outline: 1px solid rgba(245, 217, 139, .3);
+      background: #000;
+      box-shadow: 0 24px 50px rgba(0,0,0,.6);
+    }
+    .pp-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .pp-video small { display: block; text-align: center; margin-top: 10px; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 960px) {
+      .spotlight-body { grid-template-columns: 1fr; padding: 8px 22px 32px; margin-top: -20px; }
+      .pp-video { position: static; max-width: 300px; width: 100%; margin: 0 auto; }
+      .pp-roles { grid-template-columns: 1fr; }
+      .spotlight-hero .badges { left: 14px; top: 14px; }
+    }
+    /* Keep the Plotting Puppets card as a dark "stage" inside the pastel page */
+    .spotlight {
+      --text: #fbf3e4;
+      --muted: #b9b0a3;
+      --card: rgba(255,255,255,.06);
+      color: var(--text);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink), 0 30px 60px rgba(31, 26, 38, .25);
+    }
+    .spotlight .btn { border-color: rgba(251, 243, 228, .85); box-shadow: 3px 3px 0 rgba(0,0,0,.6); }
+    .spotlight .btn-ghost { background: rgba(255,255,255,.06); color: var(--text); }
+    .spotlight .btn-soon { background: rgba(102, 192, 244, .1); color: #9fd8f7; border-color: rgba(102,192,244,.5); }
+    .spotlight .btn-soon:hover { transform: none; box-shadow: 3px 3px 0 rgba(0,0,0,.6); }
+
+    /* ===== Career Museum ===== */
+    .museum-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 36px 44px;
+      overflow: hidden;
+      color: var(--ink);
+      text-decoration: none;
+      background:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.35) 0 14px, transparent 14px 28px),
+        var(--butter);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: var(--pop-lg);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .museum-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+    .museum-eyebrow { display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: 3px; font-weight: 700; opacity: .7; }
+    .museum-card h2 { font-family: 'Fredoka', sans-serif; font-weight: 700; margin: 0 0 10px; font-size: clamp(24px, 4vw, 36px); }
+    .museum-card p { max-width: 550px; margin: 0 0 20px; color: #4a4255; }
+    .museum-button {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px;
+      color: var(--ink);
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .museum-icon { font-size: 110px; color: var(--ink); opacity: 0.18; transform: rotate(-6deg); }
+    @media (max-width: 600px) {
+      .museum-card { padding: 28px 24px; }
+      .museum-icon { display: none; }
     }
 
     /* ===== Carousel ===== */
-    .swiper {
-      width: 100%;
-      height: 520px;
-      padding-bottom: 16px;
-    }
-
-    .swiper-slide {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
+    .swiper { width: 100%; padding: 8px 8px 28px; }
+    .swiper-slide { width: 280px; display: flex; justify-content: center; }
     .video-portrait {
-      width: 300px;
-      max-width: 90vw;
+      width: 272px;
       aspect-ratio: 9 / 16;
-      border-radius: 20px;
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      border: 3px solid var(--ink);
+      background: var(--ink);
+      box-shadow: 6px 6px 0 var(--lilac);
     }
+    .swiper-slide:nth-child(3n+2) .video-portrait { box-shadow: 6px 6px 0 var(--blue); }
+    .swiper-slide:nth-child(3n+3) .video-portrait { box-shadow: 6px 6px 0 var(--mint); }
+    .video-portrait iframe { width: 100%; height: 100%; border: none; }
+    .swiper-button-next, .swiper-button-prev {
+      color: var(--ink);
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .swiper-button-next::after, .swiper-button-prev::after { font-size: 16px; font-weight: 900; }
 
-    .video-portrait iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+    /* ===== Cards (assets / web games) ===== */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+    .panel {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--pop);
+      min-width: 0;
     }
+    .panel h3 { font-size: 22px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: var(--ink); }
+    .panel h3 i {
+      color: var(--ink); font-size: 14px;
+      width: 32px; height: 32px; display: grid; place-items: center;
+      border-radius: 10px; border: 2px solid var(--ink); background: var(--blue-soft);
+    }
+    .panel:nth-child(2) h3 i { background: var(--mint); }
+    .itch-embed { width: 100%; max-width: 560px; height: 175px; border: 2px solid var(--ink); border-radius: 14px; background: #222; }
 
-    .swiper-button-next,
-    .swiper-button-prev {
-      color: var(--accent);
-      width: 44px;
-      height: 44px;
+    .asset-card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 16px;
+      text-decoration: none;
+      background: var(--lilac-soft);
+      border: 2px solid var(--ink);
+      transition: transform .15s, box-shadow .15s;
     }
-
-    .swiper-button-next::after,
-    .swiper-button-prev::after {
-      font-size: 24px;
-      font-weight: bold;
-    }
+    .asset-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+    .asset-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); display: block; }
+    .asset-card h4 { margin: 0 0 4px; font-size: 17px; font-family: 'Fredoka', sans-serif; font-weight: 700; }
+    .asset-card p { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+    .asset-card span { color: var(--blue-deep); font-size: 13px; font-weight: 700; }
+    @media (max-width: 480px) { .asset-card { grid-template-columns: 1fr; } }
 
     /* ===== Games Grid ===== */
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 24px; }
+    .search {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+    .search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink); font-size: 14px; }
+    .search input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .search input:focus { background: var(--blue-soft); }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    .chip:hover { background: var(--lilac-soft); transform: translateY(-1px); }
+    .chip.active { background: var(--lilac); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 18px;
     }
-
     .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 14px 16px;
+      border-radius: var(--radius);
       background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
       text-align: center;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      color: var(--text);
+      font: inherit;
+      transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
     }
-
-    .game-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    .game-card:nth-child(4n+1):hover { background: var(--lilac-soft); }
+    .game-card:nth-child(4n+2):hover { background: var(--blue-soft); }
+    .game-card:nth-child(4n+3):hover { background: var(--mint); }
+    .game-card:nth-child(4n+4):hover { background: var(--peach); }
+    .game-card:hover, .game-card:focus-visible {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0 var(--ink);
+      outline: none;
     }
-
     .game-card img {
-      width: 80px;
-      height: 80px;
-      object-fit: contain;
-      margin-bottom: 12px;
+      width: 84px; height: 84px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid var(--ink);
     }
-
-    .game-card h3 {
-      font-size: 14px;
+    .game-card h3 { font-size: 16px; font-weight: 600; color: var(--ink); }
+    .game-card .genre { font-size: 12px; color: var(--muted); }
+    .game-card .play-hint {
+      position: absolute; top: 10px; right: 10px;
+      width: 28px; height: 28px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--hot);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 10px;
+      opacity: 0; transition: opacity .2s;
     }
+    .game-card:hover .play-hint { opacity: 1; }
+    .empty { color: var(--muted); padding: 24px 0; display: none; }
 
     /* ===== Modal ===== */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.7);
+      z-index: 100;
+      background: rgba(60, 44, 70, 0.45);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
-
+    .modal.open { display: flex; animation: fade .2s ease; }
+    @keyframes fade { from { opacity: 0; } }
     .modal-content {
+      position: relative;
       background: var(--card);
-      border-radius: 20px;
-      max-width: 800px;
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      max-width: 820px;
       width: 100%;
-      padding: 24px;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 26px;
+      box-shadow: 8px 8px 0 var(--ink);
     }
-
+    .modal-head { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; padding-right: 40px; }
+    .modal-head img { width: 56px; height: 56px; border-radius: 14px; border: 2px solid var(--ink); object-fit: cover; }
+    .modal-head h2 { font-size: 26px; color: var(--ink); }
+    .modal-head .genre { color: var(--blue-deep); font-size: 13px; font-weight: 700; }
     .modal iframe {
       width: 100%;
-      height: 360px;
-      border-radius: 12px;
-      border: none;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
       margin-bottom: 16px;
+      background: #000;
     }
-
+    .modal p { color: var(--text); margin: 0; }
     .close {
-      float: right;
+      position: absolute; top: 18px; right: 18px;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: var(--peach);
+      color: var(--ink);
       cursor: pointer;
-      color: var(--muted);
+      font-size: 15px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .close:hover { background: var(--hot); }
+
+    /* ===== Contact / Footer ===== */
+    .contact {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 28px;
+      background: var(--blue);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .contact .eyebrow { background: var(--card); }
+    .contact h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 10px; color: var(--ink); }
+    .contact p { color: #2f3a55; margin: 0; }
+    .contact-list { display: grid; gap: 12px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .15s, box-shadow .15s;
+      overflow-wrap: anywhere;
+    }
+    a.contact-item:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .contact-item i {
+      color: var(--ink); width: 34px; height: 34px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 10px; border: 2px solid var(--ink); background: var(--lilac-soft);
+    }
+    .contact-item small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+    @media (max-width: 760px) { .contact { grid-template-columns: 1fr; padding: 28px 22px; } }
+
+    footer { padding: 36px 0 52px; color: var(--muted); font-size: 13px; text-align: center; }
+    footer img { display: block; width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 18px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+
+    /* ===== Reveal on scroll ===== */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation: none !important; }
+      html { scroll-behavior: auto; }
     }
 
-    .close:hover { color: white; }
-/* ===== Assets ===== */
+    /* =====================================================
+       Patterns & textures
+       ===================================================== */
+    :root {
+      /* Paper grain (SVG noise) */
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .15 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      /* Scattered pastel doodles: plus, ring, squiggle, sparkle, dots */
+      --doodles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg opacity='.6'%3E%3Cpath d='M34 26v18M25 35h18' stroke='%23d2acc9' stroke-width='3.5'/%3E%3Ccircle cx='176' cy='38' r='8' stroke='%2399b7da' stroke-width='3.5'/%3E%3Cpath d='M30 170q10-13 20 0t20 0t20 0' stroke='%2399d1b7' stroke-width='3.5'/%3E%3Cpath d='M186 150l4 11 11 4-11 4-4 11-4-11-11-4 11-4z' fill='%23f4bba6'/%3E%3Ccircle cx='112' cy='104' r='3.5' fill='%23d2acc9'/%3E%3Ccircle cx='126' cy='212' r='3' fill='%2399b7da'/%3E%3Cpath d='M104 30l9 0-4.5 8z' stroke='%23e7cf7a' stroke-width='3'/%3E%3Cpath d='M214 96v14M207 103h14' stroke='%2399b7da' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
 
-.assets-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
-}
+    /* Page background: doodles over pastel blobs */
+    body::before {
+      background:
+        var(--doodles) 0 0 / 300px 300px,
+        radial-gradient(700px 480px at 8% -5%, rgba(219, 187, 212, .75), transparent 65%),
+        radial-gradient(640px 460px at 100% 12%, rgba(163, 191, 221, .55), transparent 65%),
+        radial-gradient(600px 420px at 50% 110%, rgba(196, 234, 216, .45), transparent 65%),
+        var(--bg);
+    }
+    /* Paper grain over the page background (below content) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--grain);
+      opacity: .45;
+      mix-blend-mode: multiply;
+    }
 
-.asset-card {
-  display: block;
-  background: var(--card);
-  border-radius: 16px;
-  overflow: hidden;
-  text-decoration: none;
-  color: var(--text);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+    /* ----- Patterned bands with wavy, outlined edges ----- */
+    .band {
+      --band: #ead6e6;
+      position: relative;
+      margin: 56px 0;
+      padding: 64px 0 72px;
+      background-color: var(--band);
+    }
+    .band::before, .band::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      height: 22px;
+      background-repeat: repeat-x;
+      background-size: 88px 22px;
+      pointer-events: none;
+    }
+    .band::before { top: -21px; background-image: var(--wave); }
+    .band::after  { bottom: -21px; background-image: var(--wave); transform: scaleY(-1); }
 
-.asset-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-}
+    .band-lilac {
+      --band: #ead6e6;
+      --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='22'%3E%3Cpath d='M0 22V12Q22 0 44 12T88 12V22Z' fill='%23ead6e6'/%3E%3Cpath d='M0 12Q22 0 44 12T88 12' fill='none' stroke='%231f1a26' stroke-width='2.5'/%3E%3C/svg%3E");
+      background-image:
+        var(--grain),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.42) 0 14px, transparent 14px 28px);
+      background-size: 180px 180px, auto;
+    }
+    .band-mint {
+      --band: #d5efe2;
+      --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='22'%3E%3Cpath d='M0 22V12Q22 0 44 12T88 12V22Z' fill='%23d5efe2'/%3E%3Cpath d='M0 12Q22 0 44 12T88 12' fill='none' stroke='%231f1a26' stroke-width='2.5'/%3E%3C/svg%3E");
+      /* Gingham */
+      background-image:
+        var(--grain),
+        linear-gradient(90deg, rgba(255,255,255,.45) 50%, transparent 0),
+        linear-gradient(rgba(255,255,255,.45) 50%, transparent 0);
+      background-size: 180px 180px, 32px 32px, 32px 32px;
+    }
+    .band .section-head p { color: #5a5168; }
 
-.asset-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
+    /* ----- Stat cards: one pattern each ----- */
+    .stat { position: relative; overflow: hidden; }
+    .stat:nth-child(1) { /* polka dots */
+      background-image: radial-gradient(rgba(255,255,255,.75) 2.5px, transparent 3px);
+      background-size: 16px 16px;
+    }
+    .stat:nth-child(2) { /* diagonal stripes */
+      background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.55) 0 8px, transparent 8px 18px);
+    }
+    .stat:nth-child(3) { /* graph paper */
+      background-image:
+        linear-gradient(rgba(31,26,38,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31,26,38,.07) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .stat:nth-child(4) { /* checkerboard */
+      background-image: conic-gradient(rgba(255,255,255,.5) 25%, transparent 0 50%, rgba(255,255,255,.5) 0 75%, transparent 0);
+      background-size: 18px 18px;
+    }
+    .stat b, .stat span { position: relative; }
+    .stat b { text-shadow: 2px 2px 0 rgba(255,255,255,.8); }
 
-.asset-info {
-  padding: 16px;
-}
+    /* ----- Hero doodle stickers ----- */
+    .doodle {
+      position: absolute;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-size: contain;
+      animation: float 6s ease-in-out infinite;
+    }
+    .doodle.sparkle {
+      width: 54px; height: 54px; top: -26px; left: -18px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M27 3l6 17 17 7-17 6-6 18-6-18-17-6 17-7z' fill='%23fbeaa8' stroke='%231f1a26' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+      animation-delay: -1s;
+    }
+    .doodle.squiggle {
+      width: 90px; height: 30px; bottom: -34px; right: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 30'%3E%3Cpath d='M5 18q10-14 20 0t20 0t20 0t20 0' fill='none' stroke='%231f1a26' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M5 18q10-14 20 0t20 0t20 0t20 0' fill='none' stroke='%23c4ead8' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      animation-delay: -3s;
+    }
+    .doodle.ring {
+      width: 34px; height: 34px; top: 46%; right: -40px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='11' fill='none' stroke='%231f1a26' stroke-width='9'/%3E%3Ccircle cx='17' cy='17' r='11' fill='none' stroke='%23ffd9c7' stroke-width='4.5'/%3E%3C/svg%3E");
+      animation-delay: -4.5s;
+    }
+    @media (max-width: 860px) { .doodle.ring { right: -14px; } }
+    /* Halftone dots peeking behind the photo */
+    .avatar-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -26px -30px auto auto;
+      width: 130px; height: 130px;
+      z-index: -1;
+      background: radial-gradient(var(--blue-deep) 2.2px, transparent 2.6px) 0 0 / 12px 12px;
+      opacity: .35;
+      border-radius: 50%;
+    }
 
-.asset-info h3 {
-  margin: 0 0 6px;
-  font-size: 17px;
-}
+    /* ----- Textured cards ----- */
+    .contact {
+      background-color: var(--blue);
+      background-image:
+        var(--grain),
+        radial-gradient(rgba(255,255,255,.5) 3px, transparent 3.5px),
+        radial-gradient(rgba(255,255,255,.5) 3px, transparent 3.5px);
+      background-size: 180px 180px, 28px 28px, 28px 28px;
+      background-position: 0 0, 0 0, 14px 14px;
+    }
+    .museum-card {
+      background:
+        var(--grain) 0 0 / 180px 180px,
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.35) 0 14px, transparent 14px 28px),
+        var(--butter);
+    }
+    .panel {
+      background-image:
+        linear-gradient(rgba(31,26,38,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31,26,38,.045) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .game-card {
+      background-image: radial-gradient(rgba(31,26,38,.07) 1px, transparent 1.4px);
+      background-size: 12px 12px;
+    }
+    /* Felt grain on the dark Plotting Puppets stage */
+    .spotlight-body::before {
+      content: "";
+      position: absolute;
+      inset: 40px 0 0;
+      background: var(--grain) 0 0 / 180px 180px;
+      opacity: .35;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .nav { background-image: var(--grain); background-size: 180px 180px; }
 
-.asset-info p {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: 13px;
-}
+    /* Checker ribbon above the footer */
+    footer::before {
+      content: "";
+      display: block;
+      height: 14px;
+      margin: 0 auto 28px;
+      max-width: 260px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: conic-gradient(var(--lilac) 25%, var(--blue-soft) 0 50%, var(--lilac) 0 75%, var(--blue-soft) 0) 0 0 / 14px 14px;
+    }
 
-.asset-info span {
-  color: var(--accent);
-  font-size: 13px;
-}
+    /* ===== Skills / Toolbox ===== */
+    .stack {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .stack-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding: 18px 10px 14px;
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: var(--pop);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .stack-item:nth-child(odd):hover { transform: translate(-2px, -3px) rotate(-3deg); box-shadow: var(--pop-lg); }
+    .stack-item:nth-child(even):hover { transform: translate(-2px, -3px) rotate(3deg); box-shadow: var(--pop-lg); }
+    .stack-item img {
+      width: 54px; height: 54px;
+      padding: 9px;
+      margin-bottom: 6px;
+      border-radius: 16px;
+      border: 2px solid var(--ink);
+      background: var(--c, var(--lilac-soft));
+      background-image: radial-gradient(rgba(255,255,255,.7) 1.6px, transparent 2px);
+      background-size: 9px 9px;
+    }
+    .stack-item:nth-child(4n+2) img { --c: var(--blue-soft); }
+    .stack-item:nth-child(4n+3) img { --c: var(--mint); }
+    .stack-item:nth-child(4n+4) img { --c: var(--peach); }
+    .stack-item b { font-family: 'Fredoka', sans-serif; font-size: 17px; color: var(--ink); line-height: 1.2; }
+    .stack-item small { font-size: 12px; color: var(--muted); line-height: 1.3; }
+    @media (max-width: 960px) { .stack { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 560px) {
+      .stack { gap: 10px; }
+      .stack-item { padding: 12px 4px 10px; border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
+      .stack-item img { width: 42px; height: 42px; padding: 7px; margin-bottom: 2px; }
+      .stack-item b { font-size: 14px; }
+      .stack-item small { display: none; }
+    }
+
+    .skill-groups {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 860px) { .skill-groups { grid-template-columns: 1fr; } }
+    .skill-card {
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: var(--pop);
+      overflow: hidden;
+    }
+    .skill-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background-color: var(--c);
+      background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.45) 0 10px, transparent 10px 20px);
+      border-bottom: 2.5px solid var(--ink);
+    }
+    .skill-head h3 { font-size: 20px; color: var(--ink); }
+    .skill-icon {
+      width: 38px; height: 38px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .skill-list {
+      list-style: none;
+      margin: 0;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--card);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      transition: background .15s, transform .15s;
+    }
+    .skill-list li:hover { background: var(--c); transform: translateY(-2px); }
+    .skill-card .skill-list li i,
+    .skill-card .skill-list li img {
+      width: 22px; height: 22px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--c);
+      color: var(--ink);
+      font-size: 11px;
+    }
+    .skill-card .skill-list li img { padding: 3px; }
+
+    .languages {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .lang-label { font-family: 'Fredoka', sans-serif; font-weight: 700; color: var(--ink); margin-right: 4px; display: inline-flex; gap: 8px; align-items: center; }
+    .lang {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--butter);
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .lang em { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 4px; font-size: 12px; }
+
+    /* ===== Showreel ===== */
+    .showreel {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto 44px;
+      aspect-ratio: 16 / 9;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      background: var(--ink);
+      box-shadow: 8px 8px 0 var(--ink), 14px 14px 0 var(--blue);
+    }
+    .showreel iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .showreel-facade {
+      position: relative;
+      display: block;
+      width: 100%; height: 100%;
+      padding: 0; border: 0;
+      background: var(--ink);
+      cursor: pointer;
+    }
+    .showreel-facade img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease, filter .3s; }
+    .showreel-facade:hover img { transform: scale(1.03); filter: brightness(.9); }
+    .showreel-play {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 92px; height: 92px;
+      margin: -46px 0 0 -46px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--peach);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      color: var(--ink);
+      font-size: 30px;
+      transition: transform .2s ease;
+    }
+    .showreel-play i { margin-left: 5px; }
+    .showreel-facade:hover .showreel-play { transform: scale(1.08) rotate(-4deg); }
+    .showreel-label {
+      position: absolute;
+      left: 18px; top: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--butter);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .clips-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 22px;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    .clips-title i {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 10px; border: 2px solid var(--ink); background: var(--card);
+      font-size: 14px;
+    }
+    @media (max-width: 600px) {
+      .showreel { border-radius: 18px; box-shadow: 5px 5px 0 var(--ink), 9px 9px 0 var(--blue); }
+      .showreel-play { width: 64px; height: 64px; margin: -32px 0 0 -32px; font-size: 22px; }
+      .showreel-label { left: 10px; top: 10px; font-size: 13px; padding: 5px 10px; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ===== Header ===== -->
-  <section class="header">
-    <img src="./me.jpg" alt="Hosni Ammar" class="avatar" />
-    <div class="bio">
-      <h1>Hosni Ammar</h1>
-      <div class="subtitle">Unity Game Developer • Hyper-Casual & Casual & Indie </div>
-      <p>
-        Unity Game Developer with 7+ years of experience crafting polished mobile and indie games.
-        Solo developer of <strong>Dough it!</strong> (5M+ downloads) and contributor to multiple
-        successful hyper-casual and Web3 titles. Experienced in rapid prototyping, performance
-        optimization, and full-cycle game development.
-      </p>
-	  
+  <!-- ===== Nav ===== -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><img src="./Assets/BrokenMugLogo.webp" alt="Broken Mug Studio logo" /><span class="brand-name">Hosni<span>.</span>Ammar</span></a>
+      <div class="nav-links">
+        <a href="#upcoming">Upcoming</a>
+        <a href="#skills">Skills</a>
+        <a href="#reels">Reels</a>
+        <a href="#games">Games</a>
+        <a href="#assets">Assets</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </nav>
 
+  <!-- ===== Hero ===== -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill"><span class="dot"></span> Building <strong>&nbsp;Plotting Puppets&nbsp;</strong> for Steam</div>
+          <h1>Hi, I'm <span class="gradient-text">Hosni Ammar</span></h1>
+          <p class="role">Unity Game Developer · Hyper-Casual, Casual &amp; Indie</p>
+          <p class="bio">
+            7+ years crafting polished mobile and indie games. Solo developer of
+            <strong>Dough it!</strong> (5M+ downloads) and contributor to multiple successful
+            hyper-casual and Web3 titles. I love rapid prototyping, performance optimization,
+            and taking games through the full development cycle.
+          </p>
+          <div class="hero-actions">
+            <a href="#upcoming" class="btn btn-primary"><i class="fa-solid fa-star"></i> See what's next</a>
+            <a href="#showreel" class="btn btn-ghost" id="heroShowreel"><i class="fa-solid fa-circle-play"></i> Watch showreel</a>
+            <a href="#games" class="btn btn-ghost"><i class="fa-solid fa-gamepad"></i> Browse my games</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <span class="doodle sparkle"></span>
+          <span class="doodle squiggle"></span>
+          <span class="doodle ring"></span>
+          <div class="avatar-wrap">
+            <img src="./me.jpg" alt="Hosni Ammar" />
+          </div>
+          <div class="floating-tag t1"><i class="fa-brands fa-unity"></i> Unity Expert</div>
+          <div class="floating-tag t2"><i class="fa-solid fa-bomb"></i> Plotting Puppets</div>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b>7+</b><span>Years in game dev</span></div>
+        <div class="stat"><b>5M+</b><span>Downloads on Dough it!</span></div>
+        <div class="stat"><b id="gameCount">30+</b><span>Games &amp; prototypes</span></div>
+        <div class="stat"><b>1</b><span>Upcoming Steam title</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Upcoming: Plotting Puppets ===== -->
+  <section id="upcoming">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Upcoming game · Steam</span>
+          <h2>My next big project</h2>
+          <p>A bomb-defusing bluffing party game for friends, solo-developed in Unity.</p>
+        </div>
+      </div>
+
+      <article class="spotlight reveal">
+        <div class="spotlight-hero">
+          <img src="./Assets/PlottingPuppets.jpg" alt="Plotting Puppets key art: four handmade puppets around a tavern table with a bomb in the middle" />
+          <div class="badges">
+            <span class="badge hot"><i class="fa-solid fa-fire"></i> In development</span>
+            <span class="badge steam"><i class="fa-brands fa-steam"></i> Coming soon to Steam</span>
+          </div>
+        </div>
+
+        <div class="spotlight-body">
+          <div>
+            <div class="pp-title">
+              <img src="./Assets/PlottingPuppets_Icon.jpg" alt="" />
+              <h3>Plotting Puppets</h3>
+            </div>
+            <p class="pp-tagline">One bomb. Five friends. <span class="r">Zero trust.</span></p>
+
+            <p>
+              A <strong>bomb-defusing party game for 3–5 friends</strong>, where handmade puppets sit
+              around a tavern table and one or two of them are secretly trying to blow everyone up.
+            </p>
+            <p>
+              Everyone gets a hand of wire cards. Look at yours, then tell the table what you've got.
+              You can tell the truth or lie. Whoever holds the wire cutter picks a face-down card from
+              someone else's hand, and the cutter passes to that player. Every round you hold fewer
+              cards, so there's less room to hide and the accusations get louder.
+            </p>
+
+            <div class="pp-facts">
+              <span class="pp-fact"><i class="fa-solid fa-users"></i> 3–5 players</span>
+              <span class="pp-fact"><i class="fa-solid fa-globe"></i> Online multiplayer</span>
+              <span class="pp-fact"><i class="fa-solid fa-hourglass-half"></i> 4 tense rounds</span>
+              <span class="pp-fact"><i class="fa-solid fa-desktop"></i> PC</span>
+            </div>
+
+            <div class="pp-roles">
+              <div class="pp-role" style="--c: var(--wire-green)">
+                <h4><i class="fa-solid fa-shield-halved"></i> Defusers</h4>
+                <p>Find and cut every green wire before the rounds run out.</p>
+              </div>
+              <div class="pp-role" style="--c: var(--wire-red)">
+                <h4><i class="fa-solid fa-bomb"></i> Bombers</h4>
+                <p>Blend in and wait for someone to cut the red one.</p>
+              </div>
+              <div class="pp-role" style="--c: var(--brass)">
+                <h4><i class="fa-solid fa-scissors"></i> The Cutter</h4>
+                <p>Green brings safety, empty is a relief, red ends it all.</p>
+              </div>
+            </div>
+
+            <ul class="pp-why">
+              <li><i class="fa-solid fa-check"></i><span><b>Short and tense.</b> One card flip at a time, so every reveal matters and a game never drags.</span></li>
+              <li><i class="fa-solid fa-check"></i><span><b>Bluffing is the game.</b> Every claim is public, anyone can be lying, and pointing fingers is a strategy.</span></li>
+              <li><i class="fa-solid fa-check"></i><span><b>The puppets do the acting.</b> Big theatrical reactions make every betrayal or lucky cut look as dramatic as it feels.</span></li>
+              <li><i class="fa-solid fa-check"></i><span><b>Built for groups online.</b> Learn it in one round, perfect for Discord nights and streams.</span></li>
+            </ul>
+
+            <div class="spotlight-actions">
+              <!-- TODO: when the Steam page is live, replace this span with:
+                   <a href="STEAM_URL" target="_blank" rel="noopener noreferrer" class="btn btn-steam"><i class="fa-brands fa-steam"></i> Wishlist on Steam</a> -->
+              <span class="btn btn-soon"><i class="fa-brands fa-steam"></i> Steam page coming soon</span>
+              <a href="https://youtube.com/shorts/6v07CMr3xDw" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fa-brands fa-youtube"></i> Watch on YouTube</a>
+            </div>
+          </div>
+
+          <aside class="pp-video">
+            <div class="phone">
+              <iframe src="https://www.youtube.com/embed/6v07CMr3xDw" title="Plotting Puppets gameplay short" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <small>“Cut the greens, avoid the red, trust nobody.”</small>
+          </aside>
+        </div>
+      </article>
     </div>
   </section>
-  <section class="career-museum-link">
-    <a href="./CareerMuseum" class="museum-card">
-        <div class="museum-card-content">
-            <span class="museum-eyebrow">INTERACTIVE PORTFOLIO (WIP)</span>
-            <h2 class="lilita-one-regular">ENTER THE CAREER MUSEUM</h2>
-            <p>Explore my journey through game development, projects, prototypes, and experiments.</p>
-            <span class="museum-button">EXPLORE <i class="fa-solid fa-arrow-right"></i></span>
+  <!-- ===== Career Museum ===== -->
+  <section style="padding-top: 0;">
+    <div class="container reveal">
+      <a href="./CareerMuseum" class="museum-card">
+        <div>
+          <span class="museum-eyebrow">INTERACTIVE PORTFOLIO (WIP)</span>
+          <h2>ENTER THE CAREER MUSEUM</h2>
+          <p>Explore my journey through game development, projects, prototypes, and experiments.</p>
+          <span class="museum-button">EXPLORE <i class="fa-solid fa-arrow-right"></i></span>
         </div>
+        <div class="museum-icon"><i class="fa-solid fa-landmark"></i></div>
+      </a>
+    </div>
+  </section>
 
-        <div class="museum-icon">
-            <i class="fa-solid fa-landmark"></i>
+  <!-- ===== Skills / Toolbox ===== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Toolbox</span>
+          <h2>Software &amp; skills</h2>
+          <p>The tools I've shipped games with over 7+ years of Unity and C# development.</p>
         </div>
-    </a>
-</section>
-    <section>
-    <h2>Browser Games</h2>
-<iframe frameborder="0" src="https://itch.io/embed/4514338?border_width=5&amp;dark=true" width="560" height="175"><a href="https://brokenmugstudio.itch.io/planet-scaper">Planet Scaper by BrokenMugStudio</a></iframe>
-  
-    </section>
-	<!-- ===== Assets ===== -->
-<section>
-  <h2>Assets</h2>
-
-  <div class="assets-grid">
-
-    <a
-      class="asset-card"
-      href="https://assetstore.unity.com/packages/vfx/shaders/3d-interactive-grass-389258"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <img
-        src="./Assets/3dinteractivegrass.jpg"
-        alt="3D Interactive Grass"
-      />
-
-      <div class="asset-info">
-        <h3>3D Interactive Grass</h3>
-        <p>Unity • URP • Shaders • VFX x</p>
-        <span>View on Unity Asset Store →</span>
       </div>
-    </a>
 
-  </div>
-</section>
+      <!-- Core stack: real logos -->
+      <div class="stack reveal">
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/unity/unity-original.svg" alt="" loading="lazy" /><b>Unity</b><small>Engine · 7+ yrs</small></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/csharp/csharp-original.svg" alt="" loading="lazy" /><b>C#</b><small>Main language</small></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/blender/blender-original.svg" alt="" loading="lazy" /><b>Blender</b><small>Modeling &amp; rigging</small></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/git/git-original.svg" alt="" loading="lazy" /><b>Git</b><small>Version control</small></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/firebase/firebase-original.svg" alt="" loading="lazy" /><b>Firebase</b><small>Backend &amp; analytics</small></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/android/android-original.svg" alt="" loading="lazy" /><b>Android</b><small>Shipped titles</small></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/apple/apple-original.svg" alt="" loading="lazy" /><b>iOS</b><small>Shipped titles</small></div>
+      </div>
+
+      <!-- Skill groups -->
+      <div class="skill-groups reveal">
+        <div class="skill-card" style="--c: var(--lilac-soft)">
+          <div class="skill-head"><span class="skill-icon"><i class="fa-solid fa-gamepad"></i></span><h3>Game Development</h3></div>
+          <ul class="skill-list">
+            <li><i class="fa-brands fa-unity"></i> Unity 3D</li>
+            <li><i class="fa-solid fa-person-running"></i> Gameplay Programming</li>
+            <li><i class="fa-solid fa-mobile-screen"></i> Mobile Games</li>
+            <li><i class="fa-solid fa-dice"></i> Procedural Generation</li>
+            <li><i class="fa-solid fa-bolt"></i> Rapid Prototyping</li>
+            <li><i class="fa-solid fa-gauge-high"></i> Optimization &amp; Profiling</li>
+            <li><i class="fa-solid fa-layer-group"></i> Cross-Platform</li>
+            <li><i class="fa-solid fa-sitemap"></i> Systems Architecture</li>
+            <li><i class="fa-solid fa-users"></i> Multiplayer</li>
+            <li><i class="fa-solid fa-chart-line"></i> LiveOps &amp; Monetization</li>
+          </ul>
+        </div>
+
+        <div class="skill-card" style="--c: var(--blue-soft)">
+          <div class="skill-head"><span class="skill-icon"><i class="fa-solid fa-code"></i></span><h3>Programming</h3></div>
+          <ul class="skill-list">
+            <li><i class="fa-solid fa-hashtag"></i> C#</li>
+            <li><i class="fa-solid fa-cubes"></i> ECS (Entitas)</li>
+            <li><i class="fa-solid fa-microchip"></i> Unity DOTS</li>
+            <li><i class="fa-solid fa-diagram-project"></i> Design Patterns</li>
+            <li><i class="fa-solid fa-broom"></i> Clean Code</li>
+            <li><i class="fa-solid fa-screwdriver-wrench"></i> Editor Tooling</li>
+            <li><i class="fa-solid fa-box-open"></i> Addressables</li>
+            <li><i class="fa-solid fa-table-columns"></i> UI Systems</li>
+            <li><i class="fa-solid fa-server"></i> Client–Server</li>
+          </ul>
+        </div>
+
+        <div class="skill-card" style="--c: var(--mint)">
+          <div class="skill-head"><span class="skill-icon"><i class="fa-solid fa-palette"></i></span><h3>Graphics &amp; Tech Art</h3></div>
+          <ul class="skill-list">
+            <li><i class="fa-solid fa-wand-magic-sparkles"></i> Shader Graph</li>
+            <li><i class="fa-solid fa-file-code"></i> HLSL</li>
+            <li><i class="fa-solid fa-calculator"></i> Compute Shaders</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/blender/blender-original.svg" alt="" loading="lazy" /> Blender</li>
+            <li><i class="fa-solid fa-bone"></i> Rigging &amp; Animation</li>
+            <li><i class="fa-solid fa-cube"></i> Stylized 3D Assets</li>
+          </ul>
+        </div>
+
+        <div class="skill-card" style="--c: var(--peach)">
+          <div class="skill-head"><span class="skill-icon"><i class="fa-solid fa-toolbox"></i></span><h3>Tools &amp; Services</h3></div>
+          <ul class="skill-list">
+            <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/firebase/firebase-original.svg" alt="" loading="lazy" /> Firebase</li>
+            <li><i class="fa-solid fa-chart-pie"></i> GameAnalytics</li>
+            <li><i class="fa-solid fa-bullseye"></i> Adjust</li>
+            <li><i class="fa-solid fa-rectangle-ad"></i> AppLovin MAX</li>
+            <li><i class="fa-solid fa-network-wired"></i> Photon</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/git/git-original.svg" alt="" loading="lazy" /> Git</li>
+            <li><i class="fa-solid fa-people-group"></i> Agile</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="languages reveal">
+        <span class="lang-label"><i class="fa-solid fa-language"></i> Languages</span>
+        <span class="lang">English <em>Fluent</em></span>
+        <span class="lang">French <em>Fluent</em></span>
+        <span class="lang">Arabic <em>Native</em></span>
+        <span class="lang">Spanish <em>Basics</em></span>
+      </div>
+    </div>
+  </section>
 
   <!-- ===== Carousel ===== -->
-  
-  <section>
-    <h2>Featured Games</h2>
-    <div class="swiper">
-      <div class="swiper-wrapper" id="carousel"></div>
+  <section id="reels" class="band band-lilac">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Showreel</span>
+          <h2>Featured games</h2>
+          <p>A montage of games I've made, followed by short gameplay captures from shipped titles and prototypes.</p>
+        </div>
+      </div>
 
-      <!-- Navigation arrows -->
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-button-next"></div>
-    </div>
+      <div class="showreel reveal" id="showreel">
+        <button class="showreel-facade" id="showreelPlay" data-video="d7WlRP_Z0Zw" aria-label="Play showreel">
+          <!-- YouTube returns a 120px grey placeholder when a size doesn't exist, so step down until a real one loads -->
+          <img src="https://i.ytimg.com/vi/d7WlRP_Z0Zw/maxresdefault.jpg" alt="" loading="lazy"
+               onload="if (this.naturalWidth <= 120) { this.src = this.src.includes('maxres') ? this.src.replace('maxresdefault', 'sddefault') : this.src.replace('sddefault', 'hqdefault'); }"
+               onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/d7WlRP_Z0Zw/hqdefault.jpg'" />
+          <span class="showreel-play"><i class="fa-solid fa-play"></i></span>
+          <span class="showreel-label"><i class="fa-solid fa-film"></i> Game dev showreel</span>
+        </button>
+      </div>
+
+      <h3 class="clips-title reveal"><i class="fa-solid fa-mobile-screen"></i> Gameplay clips</h3>
+      <div class="swiper reveal">
+        <div class="swiper-wrapper" id="carousel"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
     </div>
   </section>
 
   <!-- ===== Grid ===== -->
-  <section>
-    <h2>All Games</h2>
-    <div class="grid" id="gamesGrid"></div>
+  <section id="games">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Archive</span>
+          <h2>All games</h2>
+          <p>Click any game to watch its video and read the story behind it.</p>
+        </div>
+      </div>
+      <div class="toolbar reveal">
+        <label class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="gameSearch" placeholder="Search games…" aria-label="Search games" />
+        </label>
+        <div class="chips" id="genreChips"></div>
+      </div>
+      <div class="grid" id="gamesGrid"></div>
+      <p class="empty" id="emptyState">No games match that filter.</p>
+    </div>
   </section>
 
+  <!-- ===== Assets & Browser Games ===== -->
+  <section id="assets" class="band band-mint">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">More work</span>
+          <h2>Assets &amp; browser games</h2>
+        </div>
+      </div>
+      <div class="two-col reveal">
+        <div class="panel">
+          <h3><i class="fa-solid fa-cube"></i> Unity Asset Store</h3>
+          <a class="asset-card" href="https://assetstore.unity.com/packages/vfx/shaders/3d-interactive-grass-389258" target="_blank" rel="noopener noreferrer">
+            <img src="./Assets/3dinteractivegrass.jpg" alt="3D Interactive Grass" />
+            <div>
+              <h4>3D Interactive Grass</h4>
+              <p>Unity · URP · Shaders · VFX</p>
+              <span>View on Unity Asset Store →</span>
+            </div>
+          </a>
+        </div>
+        <div class="panel">
+          <h3><i class="fa-solid fa-globe"></i> Play in your browser</h3>
+          <iframe class="itch-embed" src="https://itch.io/embed/4514338?border_width=0&amp;dark=true" title="Planet Scaper on itch.io"><a href="https://brokenmugstudio.itch.io/planet-scaper">Planet Scaper by BrokenMugStudio</a></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact reveal">
+        <div>
+          <span class="eyebrow">Let's work together</span>
+          <h2>Have a project in mind?</h2>
+          <p>Open to freelance, collaborations and full-time Unity roles. Drop me a message.</p>
+        </div>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:HosniAmmar@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+            <div><small>Email</small>HosniAmmar@gmail.com</div>
+          </a>
+          <a class="contact-item" href="tel:+21695200788">
+            <i class="fa-solid fa-phone"></i>
+            <div><small>Phone</small>+216 95 200 788</div>
+          </a>
+          <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div><small>Location</small>Tunis, Tunisia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="./Assets/BrokenMugLogo.webp" alt="Broken Mug Studio" loading="lazy" />
+    © <span id="year"></span> Hosni Ammar · Broken Mug Studio
+  </footer>
+
   <!-- ===== Modal ===== -->
-  <div class="modal" id="modal">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-      <span class="close" onclick="closeModal()">✕</span>
-      <h2 id="modalTitle"></h2>
-      <iframe id="modalVideo"></iframe>
+      <button class="close" onclick="closeModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-head">
+        <img id="modalIcon" alt="" />
+        <div>
+          <h2 id="modalTitle"></h2>
+          <div class="genre" id="modalGenre"></div>
+        </div>
+      </div>
+      <iframe id="modalVideo" allowfullscreen title="Gameplay video"></iframe>
       <p id="modalDescription"></p>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
 
   <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     function getYouTubeId(url) {
       if (!url) return null;
-      if (url.includes('youtu.be/')) return url.split('youtu.be/')[1];
-      return url.split('v=')[1];
+      const m = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+      return m ? m[1] : null;
     }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // Collapse genres like "Puzzle / Casual" into a primary category for filtering
+    function primaryGenre(genre) {
+      const g = (genre || 'Other').split('/')[0].trim().toLowerCase();
+      if (g.includes('hyper')) return 'Arcade';
+      return g.charAt(0).toUpperCase() + g.slice(1);
+    }
+
+    let allGames = [];
+    let activeGenre = 'All';
+
     fetch('./games.json')
       .then(res => res.json())
       .then(games => {
+        allGames = games.reverse();
+        document.getElementById('gameCount').textContent = allGames.length;
+
+        // Carousel
         const carousel = document.getElementById('carousel');
-        const grid = document.getElementById('gamesGrid');
-		games.reverse(); 
-
-        games.forEach(game => {
-          // Carousel
-          if (game.youtubeLink) {
-            const videoId = getYouTubeId(game.youtubeLink);
-            if (videoId) {
-              const slide = document.createElement('div');
-              slide.className = 'swiper-slide';
-              slide.innerHTML = `
-                <iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe>
-              `;
-              carousel.appendChild(slide);
-              slide.querySelector('iframe').parentElement.classList.add('video-portrait');
-            }
-          }
-
-          // Grid
-          const card = document.createElement('div');
-          card.className = 'game-card';
-         card.innerHTML = `
-            <img src="../Games/${game.folderName}/Icon.png" alt="${game.name}" />
-            <h3>${game.name}</h3>
-          `;
-
-          card.onclick = () => openModal(game);
-          grid.appendChild(card);
+        allGames.forEach(game => {
+          const videoId = getYouTubeId(game.youtubeLink);
+          if (!videoId) return;
+          const slide = document.createElement('div');
+          slide.className = 'swiper-slide';
+          slide.innerHTML = `
+            <div class="video-portrait">
+              <iframe src="https://www.youtube.com/embed/${videoId}" title="${escapeHtml(game.name)}" loading="lazy" allowfullscreen></iframe>
+            </div>`;
+          carousel.appendChild(slide);
         });
 
         new Swiper('.swiper', {
           slidesPerView: 'auto',
-          spaceBetween: 24,
+          spaceBetween: 20,
           centeredSlides: true,
           grabCursor: true,
           freeMode: true,
-          momentumRatio: 0.8,
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev'
-          },
-          mousewheel: {
-            forceToAxis: true
-          }
+          navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+          mousewheel: { forceToAxis: true }
         });
+
+        // Genre chips
+        const counts = {};
+        allGames.forEach(g => { const k = primaryGenre(g.genre); counts[k] = (counts[k] || 0) + 1; });
+        const genres = ['All', ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
+        const chips = document.getElementById('genreChips');
+        genres.forEach(name => {
+          const b = document.createElement('button');
+          b.className = 'chip' + (name === 'All' ? ' active' : '');
+          b.textContent = name;
+          b.onclick = () => {
+            activeGenre = name;
+            chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+            renderGrid();
+          };
+          chips.appendChild(b);
+        });
+
+        renderGrid();
+      })
+      .catch(() => {
+        document.getElementById('emptyState').textContent = 'Could not load games.';
+        document.getElementById('emptyState').style.display = 'block';
       });
 
+    document.getElementById('gameSearch').addEventListener('input', renderGrid);
+
+    function renderGrid() {
+      const q = document.getElementById('gameSearch').value.trim().toLowerCase();
+      const grid = document.getElementById('gamesGrid');
+      grid.innerHTML = '';
+
+      const list = allGames.filter(g =>
+        (activeGenre === 'All' || primaryGenre(g.genre) === activeGenre) &&
+        (!q || (g.name + ' ' + (g.genre || '') + ' ' + (g.description || '')).toLowerCase().includes(q))
+      );
+
+      list.forEach(game => {
+        const card = document.createElement('button');
+        card.className = 'game-card';
+        card.innerHTML = `
+          ${getYouTubeId(game.youtubeLink) ? '<span class="play-hint"><i class="fa-solid fa-play"></i></span>' : ''}
+          <img src="../Games/${encodeURIComponent(game.folderName)}/Icon.png" alt="" loading="lazy" />
+          <h3>${escapeHtml(game.name)}</h3>
+          <span class="genre">${escapeHtml(game.genre || '')}</span>`;
+        card.onclick = () => openModal(game);
+        grid.appendChild(card);
+      });
+
+      document.getElementById('emptyState').style.display = list.length ? 'none' : 'block';
+    }
+
     function openModal(game) {
-      document.getElementById('modal').style.display = 'flex';
-      document.getElementById('modalTitle').innerText = game.name;
-      document.getElementById('modalDescription').innerText = game.description;
+      const modal = document.getElementById('modal');
+      document.getElementById('modalTitle').textContent = game.name;
+      document.getElementById('modalGenre').textContent = game.genre || '';
+      document.getElementById('modalDescription').textContent = game.description || 'More details coming soon.';
+      document.getElementById('modalIcon').src = `../Games/${encodeURIComponent(game.folderName)}/Icon.png`;
 
       const videoId = getYouTubeId(game.youtubeLink);
       const iframe = document.getElementById('modalVideo');
-
       if (videoId) {
-        iframe.src = `https://www.youtube.com/embed/${videoId}`;
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
         iframe.style.display = 'block';
       } else {
+        iframe.src = '';
         iframe.style.display = 'none';
       }
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
-      document.getElementById('modal').style.display = 'none';
+      document.getElementById('modal').classList.remove('open');
       document.getElementById('modalVideo').src = '';
+      document.body.style.overflow = '';
     }
-  </script>
-      <div class="bio">
 
-  <div class="subtitle">Email : HosniAmmar@gmail.com</div>
-	  <div class="subtitle">Phone : +216 95 200 788</div>
-	  <div class="subtitle">Location : Tunis, Tunisia</div>
-	  </div>
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Showreel: lightweight click-to-play facade
+    function playShowreel() {
+      const facade = document.getElementById('showreelPlay');
+      if (!facade) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + facade.dataset.video + '?autoplay=1&rel=0';
+      iframe.title = 'Hosni Ammar game dev showreel';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      facade.replaceWith(iframe);
+    }
+    document.getElementById('showreelPlay').addEventListener('click', playShowreel);
+    document.getElementById('heroShowreel').addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('showreel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(playShowreel, 500);
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
 </body>
 </html>
